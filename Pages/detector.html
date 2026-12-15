@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/swv6ifu.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+    <title>AI Detector | HUMAIN</title>
+    <meta name="description" content="Explore HUMAIN's AI image detector demo, learn about visual clues, and see how to assess AI-generated content carefully.">
+
+    <!-- Shared CSS -->
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+
+<body class="detector-page" id="top">
+
+    <!-- =========================
+         HEADER / NAVIGATION
+    ========================== -->
+
+    <header class="site-header">
+
+        <div class="nav-container">
+
+            <!-- Horizontal HUMAIN Logo -->
+            <a href="../index.html" class="logo">
+                <img
+                    src="../Images/humain-logo-horizontal.png" width="1548" height="486"
+                    alt="HUMAIN - Two Minds, One World"
+                >
+            </a>
+            <!-- Shared navigation controls work with pointer, touch, and keyboard. -->
+            <button class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+
+
+            <!-- Navigation Menu -->
+            <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+
+                <a href="../index.html" class="nav-link">
+                    Home
+                </a>
+
+                <!-- Tools Dropdown -->
+                <div class="nav-dropdown">
+
+                    <button class="nav-link active" type="button" aria-expanded="false" aria-controls="tools-menu">
+                        Tools
+                        <span class="dropdown-arrow" aria-hidden="true">⌄</span>
+                    </button>
+
+                    <div class="dropdown-menu" id="tools-menu">
+
+                        <a href="detector.html" aria-current="page">
+                            AI Detector
+                        </a>
+
+                        <a href="citation.html">
+                            AI Citation Tool
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <a href="community.html" class="nav-link">
+                    Community
+                </a>
+
+                <a href="challenge.html" class="nav-link">
+                    Challenge
+                </a>
+
+                <a href="about.html" class="nav-link">
+                    About
+                </a>
+
+                <a href="../index.html#tools" class="nav-cta">
+                    Get Started ↗
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main>
+
+        <!-- Page Introduction -->
+        <section class="detector-hero page-hero">
+
+            <div class="detector-container page-hero-inner">
+
+                <div class="section-label">
+                    AI DETECTOR
+                </div>
+
+                <h1>
+                    AI Image Detector
+                </h1>
+
+                <p class="detector-description">
+                    Understand what you see.
+                    Upload an image to assess whether
+                    it may be AI-generated.
+                </p>
+
+                <p class="detector-subtext">
+                    Explore visual clues and learn to
+                    approach AI-generated content
+                    with greater awareness.
+                </p>
+                <a class="page-hero-button" href="#detector-workspace">Try the Detector <span aria-hidden="true">→</span></a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             DETECTOR WORKSPACE
+        ========================== -->
+
+        <section class="detector-workspace" id="detector-workspace">
+
+            <div class="detector-container">
+
+                <div class="workspace-grid">
+
+
+                    <!-- LEFT: IMAGE UPLOAD -->
+
+                    <div class="upload-panel">
+
+                        <div class="panel-heading">
+
+                            <span class="panel-number">
+                                01
+                            </span>
+
+                            <h2>Upload Your Image</h2>
+
+                        </div>
+
+                        <p class="panel-description">
+                            Select an image from your device
+                            to explore the detector interface.
+                        </p>
+
+
+                        <!-- Upload Box -->
+
+                        <div class="upload-box">
+
+                            <div class="upload-icon">
+                                <span>＋</span>
+                            </div>
+
+                            <h3>
+                                Drag &amp; Drop Your Image
+                            </h3>
+
+                            <p>
+                                or click below to browse files
+                            </p>
+
+                            <!-- Student note: AI tools helped us debug this upload interface, and we checked the flow ourselves.
+                                 The browser shows a local preview; the image is not sent to a server or analyzed.
+                                 The accept list guides the file picker but is not a security check.
+                                 Reference: MDN, https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file -->
+                            <input
+                                type="file"
+                                id="image-upload"
+                                accept="image/png, image/jpeg, image/webp"
+                                aria-label="Choose an image"
+                            >
+
+                            <p class="upload-formats" id="upload-status" aria-live="polite">
+                                JPG, PNG, WEBP · Max 10 MB
+                            </p>
+
+                            <button class="confirm-image-button" id="confirm-image" type="button" disabled>
+                                Confirm Image <span aria-hidden="true">→</span>
+                            </button>
+
+                        </div>
+
+
+                        <p class="upload-note">
+                            <span>ⓘ</span>
+                            Your image stays in this browser for its preview; the score is random.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RIGHT: RESULT PANEL -->
+
+                    <div class="result-panel">
+
+                        <div class="panel-heading">
+
+                            <span class="panel-number">
+                                02
+                            </span>
+
+                            <h2>Detection Result</h2>
+
+                        </div>
+
+
+                        <!-- Result Card -->
+
+                        <div class="result-card">
+
+                            <div class="result-top">
+
+                                <!-- Image Preview Placeholder -->
+
+                                <div class="preview-placeholder" id="preview-box">
+
+                                    <div class="preview-symbol" id="preview-symbol" aria-hidden="true">
+                                        ◇
+                                    </div>
+
+                                    <span id="preview-placeholder-text">
+                                        Image Preview
+                                    </span>
+
+                                    <img class="image-preview" id="image-preview" alt="Selected image preview" hidden width="300" height="200">
+
+                                </div>
+
+
+                                <!-- Result Information -->
+
+                                <div class="result-information" aria-live="polite" aria-atomic="true">
+
+                                    <span class="result-label" id="result-label">
+                                        RANDOM DEMO SCORE
+                                    </span>
+
+                                    <h3 id="result-heading">
+                                        Waiting for confirmation
+                                    </h3>
+
+                                    <div class="result-percentage" id="result-percentage">
+                                        —
+                                    </div>
+
+                                    <div class="result-bar" id="result-bar" role="progressbar" aria-label="Random illustrative score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+
+                                        <div class="result-progress" id="result-progress"></div>
+
+                                    </div>
+
+                                    <span class="result-caption" id="result-caption">
+                                        Choose an image, then confirm to see a random score.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Explanation -->
+
+                            <div class="result-explanation">
+
+                                <h3>
+                                    Explanation
+                                </h3>
+
+                                <p>
+                                    Confirming an image creates a random percentage to demonstrate one possible result layout.
+                                </p>
+
+                                <ul>
+                                    <li>Above 50%: AI-generated example</li>
+                                    <li>Below 50%: Human-created example</li>
+                                    <li>Exactly 50%: inconclusive example</li>
+                                </ul>
+
+                            </div>
+
+
+                            <!-- Demo Disclaimer -->
+
+                            <div class="demo-notice">
+
+                                <span>ⓘ</span>
+
+                                <p>
+                                    The percentage is a random number for illustrative purposes only. It is not based on image analysis; this demo does not detect AI-generated images.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             HOW IT WORKS
+        ========================== -->
+
+        <section class="how-it-works">
+
+            <div class="detector-container">
+
+                <div class="section-label">
+                    SIMPLE &amp; TRANSPARENT
+                </div>
+
+                <h2>
+                    How It Works
+                </h2>
+
+                <p class="how-description">
+                    A simple way to explore AI-generated
+                    image awareness.
+                </p>
+
+
+                <div class="steps-grid">
+
+
+                    <!-- Step 01 -->
+
+                    <div class="step-card">
+
+                        <span class="step-number">
+                            01
+                        </span>
+
+                        <div class="step-icon">
+                            ↑
+                        </div>
+
+                        <h3>
+                            Upload
+                        </h3>
+
+                        <p>
+                            Choose an image from your
+                            device to get started.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Step 02 -->
+
+                    <div class="step-card">
+
+                        <span class="step-number">
+                            02
+                        </span>
+
+                        <div class="step-icon">
+                            ◈
+                        </div>
+
+                        <h3>
+                            Explore
+                        </h3>
+
+                        <p>
+                            Review the example detection
+                            interface and its visual feedback.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Step 03 -->
+
+                    <div class="step-card">
+
+                        <span class="step-number">
+                            03
+                        </span>
+
+                        <div class="step-icon">
+                            ✓
+                        </div>
+
+                        <h3>
+                            Understand
+                        </h3>
+
+                        <p>
+                            Learn why responsible AI
+                            awareness matters.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             BOTTOM CTA
+        ========================== -->
+
+        <section class="detector-cta">
+
+            <div class="detector-container">
+
+                <div class="cta-content">
+
+                    <div class="section-label">
+                        HUMAIN
+                    </div>
+
+                    <h2>
+                        See Beyond the Image.
+                    </h2>
+
+                    <p>
+                        Build a more transparent and
+                        responsible relationship with AI.
+                    </p>
+
+                    <a href="citation.html" class="primary-button">
+                        Explore AI Citation Tool →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+         Shared structure follows index.html
+    =========================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <!-- Footer Brand -->
+            <div class="footer-brand">
+
+                <a href="../index.html">
+
+                    <img
+                        src="../Images/humain-logo-horizontal.png" width="1548" height="486"
+                        alt="HUMAIN - Two Minds, One World"
+                        class="footer-logo">
+
+                </a>
+
+                <p>
+                    Two Minds. One World.
+                </p>
+
+                <span>
+                    Promoting responsible and transparent
+                    artificial intelligence.
+                </span>
+
+            </div>
+
+
+            <!-- Footer Navigation -->
+            <div class="footer-links">
+
+                <!-- Platform -->
+                <div class="footer-column">
+
+                    <h3>
+                        PLATFORM
+                    </h3>
+
+                    <a href="../index.html#tools">
+                        Overview
+                    </a>
+
+                    <a href="detector.html">
+                        AI Detector
+                    </a>
+
+                    <a href="citation.html">
+                        AI Citation Tool
+                    </a>
+
+                    <a href="community.html">
+                        Community Forum
+                    </a>
+
+                </div>
+
+
+                <!-- Explore -->
+                <div class="footer-column">
+
+                    <h3>
+                        EXPLORE
+                    </h3>
+
+                    <a href="challenge.html">
+                        Human vs. AI Challenge
+                    </a>
+
+                    <a href="about.html">
+                        About HUMAIN
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+
+            <div class="container footer-bottom-inner">
+
+                <p>
+                    © 2026 HUMAIN. All rights reserved.
+                </p>
+
+                <p>
+                    TWO MINDS. ONE WORLD.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="../Javascript/main.js" defer></script>
+    <script src="../Javascript/detector.js" defer></script>
+</body>
+
+</html>

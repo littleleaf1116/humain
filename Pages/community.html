@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Forum | HUMAIN</title>
+    <meta name="description" content="Join the HUMAIN community to discuss responsible AI use, share prompts, ask questions and learn together.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/swv6ifu.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+
+<body class="community-page" id="top">
+
+    <header class="site-header">
+
+        <div class="nav-container">
+
+            <!-- Horizontal HUMAIN Logo -->
+            <a href="../index.html" class="logo">
+                <img
+                    src="../Images/humain-logo-horizontal.png" width="1548" height="486"
+                    alt="HUMAIN - Two Minds, One World">
+            </a>
+            <!-- Shared navigation controls work with pointer, touch, and keyboard. -->
+            <button class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+
+
+            <!-- Navigation Menu -->
+            <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+
+                <a href="../index.html" class="nav-link">
+                    Home
+                </a>
+
+                <!-- Tools Dropdown -->
+                <div class="nav-dropdown">
+
+                    <button class="nav-link" type="button" aria-expanded="false" aria-controls="tools-menu">
+                        Tools
+                        <span class="dropdown-arrow" aria-hidden="true">⌄</span>
+                    </button>
+
+                    <div class="dropdown-menu" id="tools-menu">
+
+                        <a href="detector.html">
+                            AI Detector
+                        </a>
+
+                        <a href="citation.html">
+                            AI Citation Tool
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <a href="community.html" class="nav-link active" aria-current="page">
+                    Community
+                </a>
+
+                <a href="challenge.html" class="nav-link">
+                    Challenge
+                </a>
+
+                <a href="about.html" class="nav-link">
+                    About
+                </a>
+
+                <a href="../index.html#tools" class="nav-cta">
+                    Get Started ↗
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="community-main">
+        <section class="community-hero page-hero" aria-labelledby="community-title">
+            <div class="community-container page-hero-inner">
+                <div class="community-eyebrow">HUMAIN COMMUNITY</div>
+                <h1 id="community-title">Think together.<br><span>Use AI responsibly.</span></h1>
+                <p class="community-intro">
+                    A space to ask questions, exchange ideas, share useful prompts,
+                    and explore what responsible AI looks like in everyday life.
+                </p>
+                <div class="community-hero-actions">
+                    <a class="community-primary-button page-hero-button" href="#discussion-composer">Start a Discussion <span aria-hidden="true">↗</span></a>
+                    <a class="community-secondary-button page-hero-button page-hero-button-secondary" href="#community-feed">Explore Discussions</a>
+                </div>
+                <div class="community-stats" aria-label="Community highlights">
+                    <div><strong>OPEN</strong><span>For curious minds</span></div>
+                    <div><strong>SHARE</strong><span>Ideas and prompts</span></div>
+                    <div><strong>LEARN</strong><span>Through discussion</span></div>
+                </div>
+            </div>
+            <div class="community-orbit community-orbit-one" aria-hidden="true"></div>
+            <div class="community-orbit community-orbit-two" aria-hidden="true"></div>
+        </section>
+
+        <section class="community-content community-container" id="community-feed">
+            <div class="community-section-heading">
+                <div>
+                    <div class="community-eyebrow">THE CONVERSATION</div>
+                    <h2>Explore the Community</h2>
+                    <p>Learn from different perspectives and contribute your own.</p>
+                </div>
+                <a class="community-new-post-link" href="#discussion-composer"><span aria-hidden="true">+</span> New discussion</a>
+            </div>
+
+            <div class="community-layout">
+                <section class="community-feed-column" aria-label="Community discussions">
+                    <div class="community-toolbar">
+                        <div class="community-filter-list" role="group" aria-label="Filter discussions">
+                            <button class="community-filter is-active" type="button" data-filter="all" aria-pressed="true">All posts</button>
+                            <button class="community-filter" type="button" data-filter="ethics" aria-pressed="false">AI Ethics</button>
+                            <button class="community-filter" type="button" data-filter="prompts" aria-pressed="false">Prompt Sharing</button>
+                            <button class="community-filter" type="button" data-filter="questions" aria-pressed="false">Questions</button>
+                        </div>
+                        <span class="community-sort-label">COMMUNITY PICKS</span>
+                    </div>
+
+                    <div class="community-post-list" id="community-post-list">
+                        <article class="community-post" data-category="ethics">
+                            <div class="post-vote">
+                                <button class="vote-button vote-up" type="button" aria-label="Upvote discussion" aria-pressed="false">▲</button>
+                                <span class="vote-count" aria-live="polite" aria-atomic="true">24</span>
+                                <button class="vote-button vote-down" type="button" aria-label="Downvote discussion" aria-pressed="false">▼</button>
+                            </div>
+                            <div class="post-body">
+                                <div class="post-meta"><span class="post-tag tag-ethics">AI ETHICS</span><span>Discussion · 2 hours ago</span></div>
+                                <h3><button class="post-open-button" type="button">Where should we draw the line when using AI for creative work?</button></h3>
+                                <p>AI can help us brainstorm and experiment, but when does assistance become too much? How do you decide what should be disclosed?</p>
+                                <div class="post-footer"><span>Posted by <strong>mira.design</strong></span><span class="post-reply-count">View discussion</span><a href="#discussion-composer">Join discussion ↗</a></div>
+                            </div>
+                        </article>
+
+                        <article class="community-post" data-category="prompts">
+                            <div class="post-vote">
+                                <button class="vote-button vote-up" type="button" aria-label="Upvote discussion" aria-pressed="false">▲</button>
+                                <span class="vote-count" aria-live="polite" aria-atomic="true">19</span>
+                                <button class="vote-button vote-down" type="button" aria-label="Downvote discussion" aria-pressed="false">▼</button>
+                            </div>
+                            <div class="post-body">
+                                <div class="post-meta"><span class="post-tag tag-prompts">PROMPT SHARING</span><span>Creative practice · 5 hours ago</span></div>
+                                <h3><button class="post-open-button" type="button">Share a prompt that genuinely improved your workflow</button></h3>
+                                <p>What prompt structure gives you more useful, specific results? Share the prompt, the tool you used, and what you changed after reviewing the output.</p>
+                                <div class="post-footer"><span>Posted by <strong>pixelnotes</strong></span><span class="post-reply-count">View discussion</span><a href="#discussion-composer">Share your prompt ↗</a></div>
+                            </div>
+                        </article>
+
+                        <article class="community-post" data-category="questions">
+                            <div class="post-vote">
+                                <button class="vote-button vote-up" type="button" aria-label="Upvote discussion" aria-pressed="false">▲</button>
+                                <span class="vote-count" aria-live="polite" aria-atomic="true">13</span>
+                                <button class="vote-button vote-down" type="button" aria-label="Downvote discussion" aria-pressed="false">▼</button>
+                            </div>
+                            <div class="post-body">
+                                <div class="post-meta"><span class="post-tag tag-questions">QUESTION</span><span>Student corner · 1 day ago</span></div>
+                                <h3><button class="post-open-button" type="button">How do you cite AI tools in a university assignment?</button></h3>
+                                <p>My course has different expectations for AI-assisted brainstorming and AI-generated images. What do you include in your acknowledgement?</p>
+                                <div class="post-footer"><span>Posted by <strong>studywithkai</strong></span><span class="post-reply-count">View discussion</span><a href="citation.html">Try the Citation Tool ↗</a></div>
+                            </div>
+                        </article>
+
+                        <article class="community-post" data-category="ethics">
+                            <div class="post-vote">
+                                <button class="vote-button vote-up" type="button" aria-label="Upvote discussion" aria-pressed="false">▲</button>
+                                <span class="vote-count" aria-live="polite" aria-atomic="true">8</span>
+                                <button class="vote-button vote-down" type="button" aria-label="Downvote discussion" aria-pressed="false">▼</button>
+                            </div>
+                            <div class="post-body">
+                                <div class="post-meta"><span class="post-tag tag-ethics">AI ETHICS</span><span>Media literacy · 2 days ago</span></div>
+                                <h3><button class="post-open-button" type="button">What clues make you question whether an image is AI-generated?</button></h3>
+                                <p>Let's compare the visual details we notice first, and remember that no single clue can prove how an image was made.</p>
+                                <div class="post-footer"><span>Posted by <strong>framebyframe</strong></span><span class="post-reply-count">View discussion</span><a href="detector.html">Explore the AI Detector ↗</a></div>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="community-empty-state" id="community-empty-state" hidden>No discussions in this category yet. Start one and get the conversation going.</p>
+                </section>
+
+                <aside class="community-sidebar">
+                    <section class="community-side-card" aria-labelledby="topics-title">
+                        <div class="side-card-kicker">FIND YOUR SPACE</div>
+                        <h2 id="topics-title">Popular Topics</h2>
+                        <a class="topic-link" href="#community-feed" data-topic-filter="ethics"><span class="topic-dot dot-blue"></span><span>AI Ethics &amp; Transparency</span><span>↗</span></a>
+                        <a class="topic-link" href="#community-feed" data-topic-filter="prompts"><span class="topic-dot dot-yellow"></span><span>Prompt Sharing</span><span>↗</span></a>
+                        <a class="topic-link" href="#community-feed" data-topic-filter="questions"><span class="topic-dot dot-violet"></span><span>Student Questions</span><span>↗</span></a>
+                    </section>
+
+                    <section class="community-side-card community-guidelines" aria-labelledby="guidelines-title">
+                        <div class="side-card-kicker">A BETTER CONVERSATION</div>
+                        <h2 id="guidelines-title">Community Guidelines</h2>
+                        <ul>
+                            <li><span>01</span> Be respectful and open to different perspectives.</li>
+                            <li><span>02</span> Be transparent when sharing AI-assisted work.</li>
+                            <li><span>03</span> Credit sources and respect creators.</li>
+                            <li><span>04</span> Share thoughtfully; verify before you amplify.</li>
+                        </ul>
+                    </section>
+
+                    <section class="community-side-cta">
+                        <span class="side-card-kicker">YOUR VOICE MATTERS</span>
+                        <h2>Good questions move us forward.</h2>
+                        <p>Have an idea, experience, or question? Add it to the conversation.</p>
+                        <a href="#discussion-composer">Start a discussion <span aria-hidden="true">→</span></a>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+        <section class="community-composer-section" id="discussion-composer">
+            <div class="community-container">
+                <div class="community-composer">
+                    <div class="composer-intro">
+                        <div class="community-eyebrow">ADD YOUR PERSPECTIVE</div>
+                        <h2>Start a Discussion</h2>
+                        <p>Share a question or idea. Add a clear title, choose a topic, and give people enough context to reply.</p>
+                        <div class="composer-prompt-card">
+                            <span class="composer-prompt-icon">✦</span>
+                            <div><strong>Make it easy to answer.</strong><small>Share what happened, what you tried, and what you want to learn.</small></div>
+                        </div>
+                    </div>
+                    <form id="community-post-form" class="community-post-form">
+                        <div class="form-label-row"><label for="post-author">Display name</label><span>Required · no account</span></div>
+                        <input id="post-author" name="author" type="text" maxlength="24" autocomplete="nickname" placeholder="e.g. Alex" required>
+                        <div class="form-label-row"><label for="post-title">Discussion title</label><span>8–100 chars · required</span></div>
+                        <input id="post-title" name="title" type="text" maxlength="100" placeholder="e.g. How should we credit AI-assisted work?" required>
+                        <div class="form-label-row"><label for="post-category">Topic</label><span>Required</span></div>
+                        <select id="post-category" name="category" required>
+                            <option value="ethics">AI Ethics</option>
+                            <option value="prompts">Prompt Sharing</option>
+                            <option value="questions">Questions</option>
+                        </select>
+                        <div class="form-label-row"><label for="post-message">Your message</label><span>20–600 chars · required</span></div>
+                        <textarea id="post-message" name="message" rows="5" maxlength="600" placeholder="What did you try, notice, or want to ask?" required></textarea>
+                        <div class="textarea-footer"><span>Keep it constructive and don't share private information.</span><span id="post-character-count">0 / 600</span></div>
+                        <div class="composer-actions">
+                            <p class="composer-note">Demo preview only. Refreshing this page clears new posts.</p>
+                            <button type="submit" class="community-primary-button">Publish Discussion <span aria-hidden="true">↗</span></button>
+                        </div>
+                        <p class="composer-feedback" id="composer-feedback" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <div class="community-modal" id="post-modal" aria-hidden="true">
+        <div class="community-modal-backdrop" data-close-modal></div>
+        <section class="community-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-post-title">
+            <button class="community-modal-close" type="button" aria-label="Close discussion" data-close-modal>×</button>
+            <div class="modal-post-content">
+                <div class="modal-post-meta" id="modal-post-meta"></div>
+                <h2 id="modal-post-title"></h2>
+                <p class="modal-post-description" id="modal-post-description"></p>
+                <div class="modal-post-actions">
+                    <div class="modal-vote-controls">
+                        <button class="modal-vote-button" id="modal-upvote" type="button" aria-pressed="false">▲ <span>Upvote</span></button>
+                        <span class="modal-score" id="modal-score">0</span>
+                        <button class="modal-vote-button" id="modal-downvote" type="button" aria-pressed="false">▼ <span>Downvote</span></button>
+                    </div>
+                    <span class="modal-demo-label">SAMPLE COMMUNITY DISCUSSION</span>
+                </div>
+                <div class="modal-replies-heading"><h3>Replies</h3><span id="modal-reply-count">0 replies</span></div>
+                <div class="modal-replies-list" id="modal-replies-list"></div>
+                <form class="modal-reply-form" id="modal-reply-form">
+                    <label for="modal-reply-input">Add to the conversation</label>
+                    <textarea id="modal-reply-input" rows="3" maxlength="400" placeholder="Share a thoughtful reply..." required></textarea>
+                    <div class="modal-reply-footer">
+                        <span>Be kind, curious, and constructive.</span>
+                        <button type="submit" class="community-primary-button">Post Reply <span aria-hidden="true">↗</span></button>
+                    </div>
+                    <p class="modal-reply-feedback" id="modal-reply-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </div>
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+
+            <!-- Footer Brand -->
+            <div class="footer-brand">
+
+                <a href="../index.html">
+
+                    <img
+                        src="../Images/humain-logo-horizontal.png" width="1548" height="486"
+                        alt="HUMAIN - Two Minds, One World"
+                        class="footer-logo">
+
+                </a>
+
+
+                <p>
+                    Two Minds. One World.
+                </p>
+
+
+                <span>
+                    Promoting responsible and transparent
+                    artificial intelligence.
+                </span>
+
+            </div>
+
+
+
+
+            <!-- Footer Navigation -->
+            <div class="footer-links">
+
+
+                <!-- Platform -->
+                <div class="footer-column">
+
+                    <h3>
+                        PLATFORM
+                    </h3>
+
+                    <a href="../index.html#tools">
+                        Overview
+                    </a>
+
+                    <a href="detector.html">
+                        AI Detector
+                    </a>
+
+                    <a href="citation.html">
+                        AI Citation Tool
+                    </a>
+
+                    <a href="community.html">
+                        Community Forum
+                    </a>
+
+                </div>
+
+
+
+
+                <!-- Explore -->
+                <div class="footer-column">
+
+                    <h3>
+                        EXPLORE
+                    </h3>
+
+                    <a href="challenge.html">
+                        Human vs. AI Challenge
+                    </a>
+
+                    <a href="about.html">
+                        About HUMAIN
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+
+            <div class="container footer-bottom-inner">
+
+                <p>
+                    © 2026 HUMAIN. All rights reserved.
+                </p>
+
+
+                <p>
+                    TWO MINDS. ONE WORLD.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    
+
+    <script src="../Javascript/main.js" defer></script>
+    <script src="../Javascript/community.js" defer></script>
+</body>
+</html>

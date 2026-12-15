@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Citation Tool | HUMAIN</title>
+    <meta name="description" content="Create clear acknowledgements and citations for AI-assisted work with the HUMAIN AI Citation Tool.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/swv6ifu.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+
+<body class="citation-page" id="top">
+    <!-- Shared HUMAIN navigation -->
+    <header class="site-header">
+
+        <div class="nav-container">
+
+            <!-- Horizontal HUMAIN Logo -->
+            <a href="../index.html" class="logo">
+                <img
+                    src="../Images/humain-logo-horizontal.png" width="1548" height="486"
+                    alt="HUMAIN - Two Minds, One World">
+            </a>
+            <!-- Shared navigation controls work with pointer, touch, and keyboard. -->
+            <button class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+
+
+            <!-- Navigation Menu -->
+            <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+
+                <a href="../index.html" class="nav-link">
+                    Home
+                </a>
+
+                <!-- Tools Dropdown -->
+                <div class="nav-dropdown">
+
+                    <button class="nav-link active" type="button" aria-expanded="false" aria-controls="tools-menu">
+                        Tools
+                        <span class="dropdown-arrow" aria-hidden="true">⌄</span>
+                    </button>
+
+                    <div class="dropdown-menu" id="tools-menu">
+
+                        <a href="detector.html">
+                            AI Detector
+                        </a>
+
+                        <a href="citation.html" aria-current="page">
+                            AI Citation Tool
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <a href="community.html" class="nav-link">
+                    Community
+                </a>
+
+                <a href="challenge.html" class="nav-link">
+                    Challenge
+                </a>
+
+                <a href="about.html" class="nav-link">
+                    About
+                </a>
+
+                <a href="../index.html#tools" class="nav-cta">
+                    Get Started ↗
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="citation-main">
+        <section class="citation-heading page-hero" aria-labelledby="citation-title">
+            <div class="page-hero-inner">
+                <div class="citation-eyebrow">AI CITATION TOOL</div>
+                <h1 id="citation-title">AI Citation Tool</h1>
+                <p>Learn how to acknowledge AI assistance and create appropriate citations.</p>
+                <div class="citation-hero-actions">
+                    <a class="page-hero-button" href="#citation-workspace">Create a Citation <span aria-hidden="true">→</span></a>
+                    <a class="page-hero-button page-hero-button-secondary" href="#citation-guide">Short Guide <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <div class="citation-container">
+            <section class="citation-workspace" id="citation-workspace" aria-label="AI citation generator">
+                <div class="citation-panel citation-form-panel">
+                    <h2>Create Your Citation</h2>
+
+                    <div class="citation-field">
+                        <span class="citation-field-label">Select Citation Style</span>
+                        <div class="citation-style-options" role="group" aria-label="Citation style">
+                            <button class="citation-style-button is-active" type="button" data-style="APA" aria-pressed="true">APA</button>
+                            <button class="citation-style-button" type="button" data-style="MLA" aria-pressed="false">MLA</button>
+                            <button class="citation-style-button" type="button" data-style="Chicago" aria-pressed="false">Chicago</button>
+                        </div>
+                    </div>
+
+                    <div class="citation-field">
+                        <label for="ai-tool">AI Tool Used</label>
+                        <select class="citation-select" id="ai-tool">
+                            <option value="ChatGPT">ChatGPT</option>
+                            <option value="Google Gemini">Google Gemini</option>
+                            <option value="Microsoft Copilot">Microsoft Copilot</option>
+                            <option value="Claude">Claude</option>
+                            <option value="Other AI tool">Other AI tool</option>
+                        </select>
+                    </div>
+
+                    <div class="citation-field">
+                        <label for="citation-date">Date cited / accessed</label>
+                        <input class="citation-input citation-date-input" id="citation-date" type="date">
+                        <small class="citation-date-hint">Used as the APA citation year or the MLA / Chicago access date.</small>
+                    </div>
+
+                    <div class="citation-field">
+                        <label for="prompt-purpose">How did you use the AI tool? <span>(optional)</span></label>
+                        <select class="citation-select" id="prompt-purpose">
+                            <option value="idea generation">Generating ideas</option>
+                            <option value="research assistance">Research assistance</option>
+                            <option value="writing and editing">Writing and editing</option>
+                            <option value="summarizing information">Summarizing information</option>
+                            <option value="creating or editing images">Creating or editing images</option>
+                            <option value="coding assistance">Coding assistance</option>
+                        </select>
+                    </div>
+
+                    <button class="citation-generate-button" id="generate-citation" type="button">
+                        Generate Citation <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+
+                <div class="citation-panel citation-result-panel" aria-live="polite">
+                    <div class="citation-result-top">
+                        <h2>Citation Result (<span id="result-style">APA</span>)</h2>
+                        <span class="citation-result-tag">Your result</span>
+                    </div>
+
+                    <div class="citation-output is-placeholder" id="citation-output">
+                        Select your citation style and AI tool, then click “Generate Citation” to create an example citation.
+                    </div>
+
+                    <button class="citation-copy-button" id="copy-citation" type="button" disabled>
+                        <span aria-hidden="true">▢</span> Copy
+                    </button>
+
+                    <div class="citation-result-divider"></div>
+
+                    <div class="citation-example-label">Acknowledgement Example</div>
+                    <div class="citation-acknowledgement" id="acknowledgement-example">
+                        I acknowledge the use of AI tools in the development of this work. The tool was used to support my creative and research process, and the final content was reviewed and edited by me.
+                    </div>
+                    <p class="citation-status" id="citation-status" role="status"></p>
+                </div>
+            </section>
+        </div>
+
+        <section class="citation-guide-section" id="citation-guide" aria-labelledby="citation-guide-title">
+            <div class="citation-guide-heading">
+                <span class="citation-guide-kicker">A SHORT GUIDE</span>
+                <h2 id="citation-guide-title">How to cite AI in academic work</h2>
+                <p>
+                    Citation practices are evolving, and course rules can differ. These library and style
+                    guides offer useful starting points; always follow your instructor's requirements.
+                </p>
+            </div>
+
+            <div class="citation-guide-grid">
+                <article class="citation-guide-card">
+                    <span>APA Style · 2025 guidance</span>
+                    <h3>Cite a chat or the tool</h3>
+                    <p>
+                        For a shareable chat, APA recommends the developer, date, chat title,
+                        a bracketed description such as [Generative AI chat], the tool or model,
+                        and the chat URL. For general use such as editing, cite the tool and explain
+                        how you used it. Include the model name if known; a software version is not
+                        required by default.
+                    </p>
+                    <cite><a href="https://apastyle.apa.org/blog/cite-generative-ai-references" target="_blank" rel="noopener noreferrer">(McAdoo et al., 2025) ↗</a></cite>
+                </article>
+
+                <article class="citation-guide-card">
+                    <span>University of Toronto Libraries</span>
+                    <h3>Check course rules first</h3>
+                    <p>
+                        Ask whether AI use is permitted for the assignment. If it is, the guide says
+                        to cite generated content and functional uses such as editing or translation.
+                        Since style guidance is still developing, confirm the appropriate format with
+                        your instructor.
+                    </p>
+                    <cite><a href="https://guides.library.utoronto.ca/citing/AI" target="_blank" rel="noopener noreferrer">(University of Toronto Libraries, 2026) ↗</a></cite>
+                </article>
+
+                <article class="citation-guide-card">
+                    <span>Centennial College · APA 7 guide</span>
+                    <h3>Document useful prompts</h3>
+                    <p>
+                        Centennial's guide provides separate examples for an AI tool and a specific
+                        chat. It suggests placing prompts or output in an appendix when useful, then
+                        referring to that appendix in the text. Its version-field example differs from
+                        APA Style's newer advice, so check which guidance your course requires.
+                    </p>
+                    <cite><a href="https://libraryguides.centennialcollege.ca/c.php?g=584090&amp;p=5280720" target="_blank" rel="noopener noreferrer">(Centennial College Library, 2026; McAdoo et al., 2025) ↗</a></cite>
+                </article>
+            </div>
+
+            <p class="citation-guide-note">
+                Use AI transparently: describe what the tool contributed, verify its output, cite any
+                content you rely on, and follow your school's academic-integrity policy.
+            </p>
+
+            <div class="citation-guide-sources" id="citation-sources">
+                <h3>Sources</h3>
+                <ol>
+                    <li>McAdoo, T., Denneny, S., &amp; Lee, C. (2025, September 9). <a href="https://apastyle.apa.org/blog/cite-generative-ai-references" target="_blank" rel="noopener noreferrer">Citing generative AI in APA Style: Part 1—Reference formats</a>. APA Style.</li>
+                    <li>University of Toronto Libraries. (2026, October 23). <a href="https://guides.library.utoronto.ca/citing/AI" target="_blank" rel="noopener noreferrer">Citing Artificial Intelligence (AI) Generative Tools (including ChatGPT)</a>.</li>
+                    <li>Centennial College Library. (2026, October 22). <a href="https://libraryguides.centennialcollege.ca/c.php?g=584090&amp;p=5280720" target="_blank" rel="noopener noreferrer">Generative Artificial Intelligence (ChatGPT): APA Style</a>.</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared footer structure from the HUMAIN homepage -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+
+            <!-- Footer Brand -->
+            <div class="footer-brand">
+
+                <a href="../index.html">
+
+                    <img
+                        src="../Images/humain-logo-horizontal.png" width="1548" height="486"
+                        alt="HUMAIN - Two Minds, One World"
+                        class="footer-logo">
+
+                </a>
+
+
+                <p>
+                    Two Minds. One World.
+                </p>
+
+
+                <span>
+                    Promoting responsible and transparent
+                    artificial intelligence.
+                </span>
+
+            </div>
+
+
+
+
+            <!-- Footer Navigation -->
+            <div class="footer-links">
+
+
+                <!-- Platform -->
+                <div class="footer-column">
+
+                    <h3>
+                        PLATFORM
+                    </h3>
+
+                    <a href="../index.html#tools">
+                        Overview
+                    </a>
+
+                    <a href="detector.html">
+                        AI Detector
+                    </a>
+
+                    <a href="citation.html">
+                        AI Citation Tool
+                    </a>
+
+                    <a href="community.html">
+                        Community Forum
+                    </a>
+
+                </div>
+
+
+
+
+                <!-- Explore -->
+                <div class="footer-column">
+
+                    <h3>
+                        EXPLORE
+                    </h3>
+
+                    <a href="challenge.html">
+                        Human vs. AI Challenge
+                    </a>
+
+                    <a href="about.html">
+                        About HUMAIN
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+
+            <div class="container footer-bottom-inner">
+
+                <p>
+                    © 2026 HUMAIN. All rights reserved.
+                </p>
+
+
+                <p>
+                    TWO MINDS. ONE WORLD.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="../Javascript/main.js" defer></script>
+    <script src="../Javascript/citation.js" defer></script>
+</body>
+</html>
