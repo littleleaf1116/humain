@@ -1,0 +1,4469 @@
+/*
+ * HUMAIN main stylesheet
+ * Brand: Two Minds, One World. Inter handles headings, body copy, and controls;
+ * Carbon is reserved for short display labels and feature titles.
+ * Both typefaces are loaded in each page head with local fallback stacks.
+ *
+ * Note: We keep the desktop and shared page styles together here,
+ * then load responsive.css after it so tablet and phone rules can adjust
+ * the same layouts without copying the full desktop rules.
+ *
+ * Reading order:
+ * 01 shared design tokens; 02 global reset; 03 shared header and navigation;
+ * 04–09 homepage; 10 shared inner-page hero; 11 AI Detector;
+ * 12 AI Citation; 13 Community; 14 Human vs. AI Challenge; 15 About;
+ * 16 scroll, reveal, and Back to Top behavior.
+ */
+
+/* =====================================================
+   01. ROOT VARIABLES
+   These shared values control the colors, type, spacing, and glow used across pages.
+===================================================== */
+
+:root {
+
+    /* Shared values keep the pages visually consistent; changing a token updates every rule that uses it. */
+
+    /* Our core colors carry the same contrast and emphasis from page to page. */
+
+    --void-black: #0A0E14;
+    --electric-blue: #1E5EFF;
+    /* Use this lighter blue for small text on dark panels; it keeps the accent readable. */
+    --electric-blue-text: #8FB0FF;
+    --violet: #B18AFF;
+    --signal-yellow: #FFD400;
+    --ice-white: #F2F5F9;
+    --soft-violet: #F3E8FF;
+    /* Panel and text shades add depth while keeping secondary copy readable. */
+
+    --dark-panel: #101725;
+    --dark-panel-2: #141D30;
+    --border-color: rgba(242, 245, 249, 0.2);
+    --text-secondary: #AAB2C0;
+    /* Shared font stacks keep headings and body copy consistent across the site. */
+
+    --font-primary: 'Inter', sans-serif;
+    --font-secondary: 'Inter', sans-serif;
+    --font-display: 'carbon', 'Inter', sans-serif;
+    /* These limits control the common reading width and vertical section spacing. */
+
+    --container-width: 1200px;
+    /* I use rem for text and reading spacing so these grow with a larger browser text setting. */
+    --section-padding: 6.25rem;
+    /* Reusable glow and timing values keep small effects in the same visual style. */
+
+    --blue-glow: 0 0 25px rgba(30, 94, 255, 0.25);
+    --yellow-glow: 0 0 20px rgba(255, 212, 0, 0.2);
+    --transition: all 0.3s ease;
+}
+
+/* =====================================================
+   02. RESET & GLOBAL STYLES
+   These defaults make sizing predictable and give every page the same readable baseline.
+===================================================== */
+
+/* border-box includes padding and borders in an element’s width, which helps our grids line up. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.25rem;
+}
+
+body {
+
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    background-color: var(--void-black);
+    color: var(--ice-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+    font-family: var(--font-primary);
+    font-weight: 700;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+
+    width: min(90%, var(--container-width));
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: var(--section-padding) 0;
+}
+
+.section-label {
+
+    display: inline-block;
+    font-family: var(--font-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1875rem;
+    text-transform: uppercase;
+    color: var(--electric-blue-text);
+    margin-bottom: 0.9375rem;
+}
+
+/* This copy stays available to screen readers while the animated visual text is hidden from them. */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -0.0625rem;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =====================================================
+   03. SHARED HEADER & NAVIGATION
+   One shared flex layout keeps the logo, page links, and yellow CTA aligned across
+   all pages; dropdown behavior supports both pointer and keyboard navigation.
+===================================================== */
+
+/* Sticky positioning keeps the header visible during scrolling without covering the
+   space it occupies at the top of the page. Its stacking level keeps menus above content. */
+.site-header {
+    width: 100%;
+    min-height: 100px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(10, 14, 20, 0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    min-height: 100px;
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.875rem;
+}
+
+.logo {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+.logo img {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(1.25rem, 1.5vw, 1.5rem);
+}
+
+.main-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.375rem;
+    border: 0;
+    background: transparent;
+    white-space: nowrap;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ice-white);
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.main-nav .nav-link:hover,
+.main-nav .nav-link.active,
+.main-nav .nav-link:focus-visible {
+    color: var(--violet);
+}
+.main-nav .nav-link:focus-visible {
+    outline: 2px solid var(--signal-yellow);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+.main-nav .nav-dropdown > .nav-link {
+    min-width: 0;
+    justify-content: center;
+    padding-inline: 0.375rem;
+    border-radius: 8px;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+/* The arrow keeps a fixed 10px slot and rotates around its center. Its reserved space
+   stops the Tools label from shifting when main.js opens or closes the dropdown. */
+.dropdown-arrow {
+    display: inline-flex;
+    position: relative;
+    flex: 0 0 10px;
+    align-items: center;
+    justify-content: center;
+    width: 10px;
+    height: 10px;
+    color: var(--ice-white);
+    margin-left: 0.3125rem;
+    font-size: 0;
+    line-height: 0;
+    transform-origin: center;
+    transition: transform 180ms ease, color 180ms ease;
+}
+.dropdown-arrow::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.nav-dropdown.is-open .dropdown-arrow,
+.nav-dropdown:focus-within .dropdown-arrow {
+    color: var(--violet);
+}
+.nav-dropdown.is-open .dropdown-arrow { transform: rotate(180deg); }
+
+/* The menu is positioned below its own trigger, so opening it does not move the
+   other header links. main.js reveals it by adding .is-open to .nav-dropdown. */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 230px;
+    padding: 0.75rem;
+    margin: 0;
+    background: #111827;
+    border: 1px solid rgba(180, 190, 220, 0.25);
+    border-radius: 12px;
+    z-index: 2000;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 0.75rem 0.875rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a[aria-current="page"],
+.dropdown-menu a:focus-visible {
+    color: var(--violet);
+    background: rgba(177, 138, 255, 0.15);
+}
+.dropdown-menu a:focus-visible { outline: 2px solid var(--signal-yellow); outline-offset: 2px; }
+
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    background: var(--signal-yellow);
+    color: var(--void-black);
+    padding: 0.8125rem 1.5rem;
+    border-radius: 50px;
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.nav-cta:hover {
+    background: var(--ice-white);
+    color: var(--void-black);
+    transform: translateY(-2px);
+}
+
+/* The phone-only menu control is enabled in responsive.css beside the collapsed links. */
+.mobile-menu-toggle {
+    display: none;
+}
+
+/* =====================================================
+   Shared navigation behavior and dropdown interaction
+   A larger Tools control and full-size menu rows make the click target clear.
+===================================================== */
+
+/* Dropdown links match the nav font and use comfortable, clickable rows. */
+.site-header .dropdown-menu a {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    min-height: 48px;
+    padding: 0.875rem;
+    line-height: 1.25;
+    cursor: pointer;
+}
+
+/* Center the menu on its trigger and remove the old margin gap that could close it. */
+.site-header .nav-dropdown {
+    align-self: center;
+}
+
+.site-header .nav-dropdown.is-open .dropdown-menu {
+    display: block;
+}
+
+/* Keep the CTA readable on yellow in its normal, visited, and hover states. */
+.site-header .nav-cta,
+.site-header .nav-cta:visited,
+.site-header .nav-cta:hover {
+    color: var(--void-black);
+}
+
+/* =====================================================
+   04. HOMEPAGE HERO
+   The two-column hero pairs the main message and calls to action with the artwork;
+   its overlays keep text readable while the shared containers line up below.
+===================================================== */
+
+.hero-section {
+
+    position: relative;
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--void-black);
+}
+
+@supports (height: 100svh) {
+    .hero-section {
+        min-height: calc(100svh - 100px);
+    }
+}
+
+/* This absolute layer fills the hero without shifting the text or artwork grid. */
+
+.hero-background {
+
+    position: absolute;
+    inset: 0;
+    background-image:
+
+        linear-gradient(
+            90deg,
+            rgba(10, 14, 20, 0.95) 0%,
+            rgba(10, 14, 20, 0.75) 48%,
+            rgba(10, 14, 20, 0.25) 100%
+        ),
+
+        url("../Images/hero-background.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.9;
+    z-index: 0;
+}
+
+/* The foreground grid sits above the background and keeps the copy beside its artwork. */
+
+.hero-container {
+
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 2.5rem;
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+}
+
+/* The title scales with the viewport while its tight line height keeps the two-line lockup together. */
+
+.hero-content {
+
+    max-width: 650px;
+}
+
+.hero-content h1 {
+
+    font-family: var(--font-primary);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.375rem;
+    color: var(--ice-white);
+}
+
+.hero-title-line { display: block; }
+.hero-platform-label-visual {
+    font-family: var(--font-display);
+    color: var(--signal-yellow);
+    font-weight: 700;
+    letter-spacing: 0.28em;
+}
+/* Yellow marks the platform word; AI keeps its blue accent. */
+.hero-content h1 > .hero-platform-word {
+    display: block;
+    color: var(--signal-yellow);
+}
+.hero-platform-label-accent { color: var(--signal-yellow); }
+
+/* Let the AI letters settle into the brand blue once as the hero loads. */
+.hero-ai-highlight {
+    color: var(--electric-blue);
+    animation: heroAiColorReveal 1.25s ease-out 180ms both;
+}
+@keyframes heroAiColorReveal {
+    from { color: var(--ice-white); }
+    to { color: var(--electric-blue); }
+}
+
+.hero-content h2 {
+
+    font-family: var(--font-secondary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 1.375rem;
+}
+
+.hero-description {
+
+    max-width: 500px;
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Flex wrapping lets the calls to action stay together on wide screens and wrap on narrow ones. */
+
+.hero-buttons {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn {
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.6875rem;
+    border-radius: 50px;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn span {
+
+    font-size: 1.125rem;
+}
+
+/* The filled button marks the main action and lifts slightly on hover. */
+
+.btn-primary {
+
+    background: var(--signal-yellow);
+    color: var(--void-black);
+    border: 1px solid var(--signal-yellow);
+}
+
+.btn-primary:hover {
+
+    transform: translateY(-3px);
+    box-shadow: var(--yellow-glow);
+}
+
+/* The outlined button stays visible beside the yellow primary action without competing with it. */
+
+.btn-secondary {
+
+    background: transparent;
+    color: var(--ice-white);
+    border: 1px solid rgba(242, 245, 249, 0.45);
+}
+
+.btn-secondary:hover {
+
+    border-color: var(--electric-blue);
+    background: rgba(30, 94, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+/* The artwork stays within its grid column so it does not cover the hero copy. */
+
+.hero-visual {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-visual img {
+
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(30, 94, 255, 0.2));
+    animation: heroFloat 8s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+
+    0%, 100% {
+
+        transform: translateY(0);
+    }
+
+    50% {
+
+        transform: translateY(-6px);
+    }
+
+}
+
+/* A thin accent line closes the hero visually without adding another content block. */
+
+.hero-bottom-line {
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--electric-blue),
+        var(--soft-violet),
+        var(--signal-yellow)
+    );
+    opacity: 0.7;
+}
+
+/* =====================================================
+   05. HOMEPAGE FEATURE INTRO
+   This centered heading sets up the four tool cards and keeps the page's main idea
+   easy to scan before visitors reach the individual features.
+===================================================== */
+
+.section-heading {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    text-align: center;
+    max-width: 960px;
+    margin: 0 auto 2rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(70, 112, 255, .38);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(17, 27, 46, .9), rgba(10, 14, 20, .82));
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(204, 220, 255, .08);
+}
+.section-heading .section-label,
+.section-heading h2,
+.section-heading p { margin: 0; }
+.section-heading h2 {
+    color: var(--ice-white);
+    font-family: var(--font-secondary);
+    text-align: center;
+    max-width: 850px;
+    font-size: clamp(2rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.12;
+}
+.section-heading p {
+    max-width: 680px;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   06. THREE ESSENTIAL FEATURES AND ONE EXPERIENCE
+   Three cards present the core features; a separate panel introduces the
+   Human vs. AI Challenge as an interactive experience.
+===================================================== */
+
+/* Isolation keeps decorative card glows inside this section instead of layering over the next one. */
+.tools-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.25rem, 5vh, 3.5rem) 0;
+    background: radial-gradient(ellipse at 18% 18%, rgba(30, 94, 255, .14), transparent 36%), radial-gradient(ellipse at 82% 78%, rgba(177, 138, 255, .10), transparent 34%), #0A0E14;
+}
+
+/* Equal grid tracks give the three essential features the same visual weight. */
+
+.features-grid {
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+/* Each card lifts and brightens on hover to show that the whole panel is clickable. */
+
+.tools-section > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.section-heading .section-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid rgba(177, 138, 255, .42);
+    border-radius: 999px;
+    background: rgba(177, 138, 255, .10);
+    color: var(--violet);
+}
+
+.detector-card { --feature-accent: #55BFFF; }
+.citation-card { --feature-accent: #B18AFF; }
+.community-card { --feature-accent: var(--signal-yellow); }
+
+.feature-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient( 135deg, rgba(20, 29, 48, 0.95), rgba(10, 14, 20, 0.98) );
+    border: 1px solid rgba(150, 175, 220, 0.45);
+    border-radius: 16px;
+    transition: var(--transition);
+    min-height: 215px;
+    padding: 1.5rem 1.75rem;
+    border-top: 3px solid var(--feature-accent, var(--electric-blue));
+    box-shadow: inset 0 1px 0 rgba(204, 220, 255, .06);
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--blue-glow);
+    border-color: var(--feature-accent, var(--electric-blue));
+}
+
+/* Keep each tool number aligned at the top of its card. */
+
+.feature-top {
+
+    display: flex;
+    align-items: center;
+}
+
+.feature-number {
+
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.blue {
+
+    color: var(--electric-blue);
+}
+
+.violet {
+
+    color: var(--violet);
+}
+
+.yellow {
+
+    color: var(--signal-yellow);
+}
+
+/* The text block stays above decorative artwork and keeps a readable measure. */
+
+.feature-content {
+
+    position: relative;
+    z-index: 2;
+    max-width: 60%;
+    min-height: 7rem;
+}
+
+.feature-content h3 {
+
+    font-family: 'Inter', sans-serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    min-height: 2.4em;
+    margin-bottom: 0.5rem;
+    color: var(--ice-white);
+}
+
+.feature-content p {
+
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Tool illustrations share a square frame and stay tucked into each card corner. */
+
+.feature-visual {
+
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    width: clamp(96px, 10vw, 132px);
+    aspect-ratio: 1;
+    margin: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.feature-visual img,
+.experience-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* The arrow responds to hover so the card’s destination feels clear. */
+
+.feature-arrow {
+
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(242, 245, 249, 0.5);
+    border-radius: 50%;
+    font-size: 1.0625rem;
+    transition: var(--transition);
+}
+
+.feature-card:hover .feature-arrow {
+
+    background: var(--signal-yellow);
+    color: var(--void-black);
+    border-color: var(--signal-yellow);
+    transform: translate(3px, -3px);
+}
+
+/* The challenge gets its own panel so visitors read it as an experience rather
+   than as another item in the tools grid. */
+.experience-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(140px, 18vw, 220px);
+    grid-template-areas: "copy visual";
+    align-items: center;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    margin-top: 1.25rem;
+    padding: 1.5rem clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid rgba(150, 175, 220, 0.45);
+    border-left: 3px solid var(--electric-blue);
+    border-radius: 16px;
+    background: linear-gradient(110deg, rgba(20, 29, 48, 0.96), rgba(10, 14, 20, 0.98));
+    transition: var(--transition);
+}
+
+.experience-feature:hover {
+    transform: translateY(-4px);
+    border-color: var(--electric-blue);
+    box-shadow: var(--blue-glow);
+}
+
+.experience-feature:focus-visible {
+    outline: 3px solid var(--signal-yellow);
+    outline-offset: 4px;
+}
+
+.experience-copy { grid-area: copy; min-width: 0; }
+
+.experience-label {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--violet);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.experience-copy h3 {
+    margin-bottom: 0.5rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.experience-copy p {
+    max-width: 620px;
+    margin-bottom: 1.125rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    line-height: 1.6;
+}
+
+.experience-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--signal-yellow);
+    font-family: var(--font-secondary);
+    font-weight: 700;
+}
+
+.experience-link span { transition: transform 180ms ease; }
+.experience-feature:hover .experience-link span { transform: translate(3px, -3px); }
+
+.experience-visual {
+    grid-area: visual;
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 1;
+    justify-self: end;
+    margin: 0;
+}
+
+/* =====================================================
+   07. ABOUT HUMAIN PREVIEW
+   The preview introduces the student team and project belief, then links visitors
+   to the full About page for the longer story.
+===================================================== */
+
+.about-preview {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgba(242, 245, 249, 0.1);
+    border-bottom: 1px solid rgba(242, 245, 249, 0.1);
+    background:
+        radial-gradient(ellipse at 88% 18%, rgba(30, 94, 255, 0.13), transparent 38%),
+        linear-gradient(180deg, #0A0E14, #10172A 52%, #0A0E14);
+}
+.about-preview-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+    align-items: center;
+    gap: clamp(2.25rem, 6vw, 5.5rem);
+}
+.about-preview .section-label { color: var(--signal-yellow); }
+.about-preview-copy h2 {
+    max-width: 620px;
+    margin: 1.125rem 0 1.125rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.075rem;
+}
+.about-preview-copy > p {
+    max-width: 610px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+}
+.about-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.25rem;
+}
+
+/* Responsive 16:9 frame for the HUMAIN brand concept video. */
+.video-placeholder-section {
+    text-align: center;
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+    scroll-margin-top: 6.25rem;
+    border-top: 1px solid rgba(177, 138, 255, 0.18);
+    border-bottom: 1px solid rgba(242, 245, 249, 0.1);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(177, 138, 255, 0.13), transparent 58%),
+        radial-gradient(ellipse at 15% 100%, rgba(30, 94, 255, 0.08), transparent 42%),
+        #0A0E14;
+}
+.video-placeholder-title {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto 1rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid rgba(177, 138, 255, 0.55);
+    border-radius: 999px;
+    background: rgba(177, 138, 255, 0.1);
+    color: var(--violet);
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+}
+.video-placeholder-frame {
+    display: block;
+    width: min(100%, 900px);
+    aspect-ratio: 16 / 9;
+    margin: 0 auto 1.25rem;
+    overflow: hidden;
+    border: 1px solid rgba(177, 138, 255, 0.58);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(17, 27, 46, 0.92), rgba(10, 14, 20, 0.96));
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.24), 0 0 36px rgba(177, 138, 255, 0.12), inset 0 1px 0 rgba(204, 220, 255, 0.06);
+}
+/* One shared 16:9 window keeps every project photo aligned, even when the source
+   images have slightly different pixel dimensions. Cropping fills the frame without stretching faces or artwork. */
+.about-photo-carousel { width: 100%; min-width: 0; }
+.about-carousel-frame {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(30, 94, 255, 0.58);
+    border-radius: 20px;
+    background: #101725;
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.28);
+}
+.about-carousel-slide {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 360ms ease, visibility 360ms ease;
+}
+/* All slides occupy the same grid cell. Inactive slides are transparent and hidden,
+   so only the active photo can be seen or reached while the frame stays still. */
+.about-carousel-slide.is-active { opacity: 1; visibility: visible; }
+.about-carousel-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+/* The arrows sit over the photo so visitors can move through the set without the
+   image area changing size or the controls pushing the layout around. */
+.about-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(242, 245, 249, 0.55);
+    border-radius: 50%;
+    background: rgba(7, 10, 16, 0.78);
+    color: var(--ice-white);
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.about-carousel-previous { left: 16px; }
+.about-carousel-next { right: 16px; }
+.about-carousel-arrow:hover,
+.about-carousel-arrow:focus-visible {
+    border-color: var(--signal-yellow);
+    background: var(--signal-yellow);
+    color: #080B10;
+}
+.about-carousel-arrow:focus-visible,
+.about-carousel-toggle:focus-visible,
+.about-carousel-index:focus-visible {
+    outline: 3px solid var(--ice-white);
+    outline-offset: 3px;
+}
+.about-carousel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.about-carousel-status {
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+.about-carousel-toggle,
+.about-carousel-index {
+    border: 1px solid rgba(142, 162, 204, 0.36);
+    background: rgba(16, 23, 37, 0.68);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+.about-carousel-toggle {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 999px;
+    color: var(--ice-white);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+.about-carousel-toggle:hover,
+.about-carousel-index:hover,
+.about-carousel-index.is-active {
+    border-color: var(--electric-blue);
+    background: rgba(30, 94, 255, 0.16);
+    color: var(--ice-white);
+}
+.about-carousel-indexes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 0.75rem;
+}
+.about-carousel-index {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* =====================================================
+   08. HOMEPAGE FINAL CALL TO ACTION
+   This closing panel gives visitors one clear next step after they have explored
+   the features and project introduction.
+===================================================== */
+
+.final-cta {
+
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--void-black);
+}
+
+.cta-background {
+
+    position: absolute;
+    inset: 0;
+    background:
+
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(30, 94, 255, 0.28),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            135deg,
+            #0A0E14,
+            #10172A,
+            #0A0E14
+        );
+}
+
+.cta-content {
+
+    position: relative;
+    z-index: 2;
+    padding: 4.375rem 0;
+}
+
+.cta-content h2 {
+
+    font-family: var(--font-primary);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.9375rem;
+}
+
+.cta-content p {
+
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
+}
+
+/* =====================================================
+   09. SHARED FOOTER
+   The footer groups the brand, page links, and copyright details so the same
+   closing navigation is available across the site.
+===================================================== */
+
+.site-footer {
+    background: #080C12;
+    border-top: 1px solid rgba(242, 245, 249, 0.12);
+    font-family: var(--font-secondary);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 5rem;
+    padding-top: 4.0625rem;
+    padding-bottom: 3.4375rem;
+    width: min(90%, var(--container-width));
+    margin: 0 auto;
+}
+
+/* Brand copy stays grouped so the footer begins with a clear site identity. */
+
+.footer-brand {
+
+    max-width: 360px;
+}
+
+.footer-logo {
+
+    width: 230px;
+    height: auto;
+    margin-bottom: 1.25rem;
+}
+
+.footer-brand > p {
+
+    font-family: var(--font-primary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.footer-brand > span {
+
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* Link columns group destinations by topic and can wrap when the footer narrows. */
+
+.footer-links {
+
+    display: flex;
+    gap: 6.25rem;
+}
+
+.footer-column {
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.8125rem;
+}
+
+.footer-column h3 {
+
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.0938rem;
+    color: var(--signal-yellow);
+    margin-bottom: 0.5rem;
+}
+
+.footer-column a {
+
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.footer-column a:hover {
+
+    color: var(--electric-blue-text);
+}
+
+/* The final row separates copyright details from the larger footer navigation. */
+
+.footer-bottom {
+
+    border-top: 1px solid rgba(242, 245, 249, 0.1);
+}
+
+.footer-bottom-inner {
+
+    min-height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.9375rem;
+}
+
+.footer-bottom p {
+
+    font-size: 0.6875rem;
+    color: #858D9B;
+    letter-spacing: 0.0625rem;
+}
+
+/* =====================================================
+   10. SHARED INNER-PAGE HERO
+   Detector, Citation, Community, Challenge, and About reuse this title layout.
+   Background overlays protect text contrast; responsive.css stacks and shrinks it
+   for tablet and phone widths.
+===================================================== */
+.page-hero {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 40rem;
+    min-height: 40rem;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--void-black);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+.detector-page .page-hero {
+    background-image: linear-gradient(90deg, rgba(10,14,20,.90), rgba(10,14,20,.28)), url("../Images/detector-bg.png");
+    /* This slightly left-of-center crop nudges the artwork right, away from the headline. */
+    background-position: center center, 44% center;
+}
+.citation-page .page-hero { background-image: linear-gradient(90deg, rgba(10,14,20,.88), rgba(10,14,20,.20)), url("../Images/citation-bg.png"); }
+.challenge-main .page-hero { background-image: linear-gradient(90deg, rgba(10,14,20,.86), rgba(10,14,20,.20)), url("../Images/challenge-bg.png"); }
+.community-page .page-hero { background-image: linear-gradient(90deg, rgba(10,14,20,.58), rgba(10,14,20,.10)), url("../Images/community-bg.png"); }
+.about-page .page-hero {
+    /* I keep this headline a little narrower so it has breathing room beside the face artwork. */
+    --page-hero-title-size: clamp(2.5rem, 3vw, 2.875rem);
+    background-image: linear-gradient(90deg, rgba(10,14,20,.90), rgba(10,14,20,.28)), url("../Images/about-bg.png");
+}
+
+.page-hero .page-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+    width: min(1120px, calc(100% - 48px));
+    max-width: 1120px;
+    margin: 0 auto;
+}
+.page-hero h1 {
+    max-width: 900px;
+    margin: 0.625rem 0 1rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: var(--page-hero-title-size, clamp(2.625rem, 4.2vw, 4rem));
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.04em;
+}
+.page-hero h1 span { color: var(--violet); }
+.page-hero p,
+.page-hero .detector-description,
+.page-hero .detector-subtext,
+.page-hero .community-intro,
+.page-hero .about-lead,
+.page-hero .hero-copy {
+    max-width: 650px;
+    margin: 0;
+    color: #C5CCDA;
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+}
+.page-hero .detector-subtext { margin-top: 0.75rem; }
+.page-hero .section-label,
+.page-hero .about-eyebrow,
+.page-hero .community-eyebrow,
+.page-hero .citation-eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--signal-yellow);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+}
+.page-hero .page-hero-button,
+.page-hero .community-primary-button,
+.page-hero .community-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 56px;
+    margin-top: 1.625rem;
+    padding: 0 1.75rem;
+    border: 1px solid transparent;
+    border-radius: 40px;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition);
+}
+.page-hero .page-hero-button:not(.page-hero-button-secondary),
+.page-hero .community-primary-button {
+    border-color: var(--signal-yellow);
+    background: var(--signal-yellow);
+    color: var(--void-black);
+}
+.page-hero .page-hero-button:hover,
+.page-hero .community-primary-button:hover { transform: translateY(-2px); box-shadow: var(--yellow-glow); }
+.page-hero .page-hero-button-secondary,
+.page-hero .community-secondary-button {
+    border-color: rgba(242,245,249,.5);
+    background: rgba(10,14,20,.25);
+    color: var(--ice-white);
+}
+.page-hero .community-hero-actions,
+.page-hero .citation-hero-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.625rem; }
+.page-hero .community-hero-actions .page-hero-button,
+.page-hero .citation-hero-actions .page-hero-button { margin-top: 0; }
+.page-hero .citation-hero-actions .page-hero-button-secondary:hover { transform: translateY(-2px); border-color: var(--ice-white); background: rgba(242, 245, 249, .1); }
+/* =====================================================
+   11. AI DETECTOR PAGE
+   Everything in this group is scoped to .detector-page. The upload panel, sample
+   result, explanation, and step cards stay visually separate from other tools.
+===================================================== */
+/* Detector-only colors and type let the demo panels use their own contrast while
+   still inheriting the site-wide brand palette above. */
+
+.detector-page {
+    background-color: var(--void-black);
+    color: var(--ice-white);
+    font-family: var(--font-secondary);
+    margin: 0;
+}
+
+/* Keep detector-only colors inside main so they cannot recolor the shared header
+   or footer. This was the source of the detector footer's different link and title colors. */
+.detector-page main {
+    --text-primary: var(--ice-white);
+    --text-secondary: #A9B0BE;
+    --border-color: rgba(242, 245, 249, 0.18);
+    --panel-background: #101725;
+    --card-background: #111B2D;
+    color: var(--text-primary);
+}
+
+/* Detector baseline: images and controls fit their panels, while headings and body
+   copy stay on the same type system as the rest of HUMAIN. The site-wide reset already
+   handles box sizing, so these rules only set detector content defaults. */
+.detector-page main a {
+    text-decoration: none;
+    color: inherit;
+}
+.detector-page main img {
+    max-width: 100%;
+    display: block;
+}
+
+.detector-page .detector-hero .detector-container {
+    width: min(1120px, calc(100% - 48px));
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.detector-page .detector-container {
+
+    width: 90%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.detector-page main h1,
+.detector-page main h2,
+.detector-page main h3 {
+
+    font-family: var(--font-primary);
+    color: var(--ice-white);
+}
+
+.detector-page main p {
+
+    font-family: var(--font-secondary);
+    line-height: 1.7;
+}
+
+/* The detector title and short explanation introduce the demo before its upload
+   and sample-result panels begin. */
+
+.detector-page .detector-hero::after {
+
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -150px;
+    bottom: -220px;
+    border: 1px solid rgba(30, 94, 255, 0.4);
+    border-radius: 50%;
+    box-shadow:
+        0 0 50px rgba(30, 94, 255, 0.15);
+    pointer-events: none;
+}
+
+/* Small uppercase labels provide a consistent lead-in to each detector section. */
+
+.detector-page .section-label {
+
+    color: var(--signal-yellow);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.25rem;
+    margin-bottom: 1.125rem;
+}
+
+/* The main heading keeps the detector title prominent above the upload workflow. */
+
+/* 11.1. AI DETECTOR WORKSPACE
+   The upload and result panels share a row on wide screens and stack on smaller ones.
+========================================= */
+
+.detector-page .detector-workspace {
+    background: var(--void-black);
+    padding: 1.875rem 0 4.5rem;
+}
+
+.detector-page .detector-workspace > .detector-container {
+    width: min(980px, calc(100% - 48px));
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+/* Equal flexible tracks keep upload and result panels side by side without letting
+   long text or wide controls push the workspace beyond its container. */
+.detector-page .workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 1.75rem;
+    align-items: stretch;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+/* Equal panels keep file selection and the illustrative result in one workflow. */
+
+.detector-page .upload-panel,
+.detector-page .result-panel {
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    border-radius: 18px;
+    width: 100%;
+}
+
+/* Compact headings label each side of the upload-and-result pair. */
+
+.detector-page .panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.875rem;
+}
+
+.detector-page .panel-number {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    color: var(--violet);
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.detector-page .panel-heading h2 {
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.detector-page .panel-description {
+    color: var(--text-secondary);
+    margin-bottom: 1.5625rem;
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.55;
+    margin: 0 0 1.125rem;
+}
+
+/* The large dashed target makes the file action obvious; the real file input stays
+   available for selecting an image with the browser picker. */
+
+.detector-page .upload-box {
+    border: 1.5px dashed rgba(180, 195, 230, 0.55);
+    background: linear-gradient( 145deg, rgba(30, 94, 255, 0.07), rgba(243, 232, 255, 0.025) );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: 0.3s ease;
+    min-height: 270px;
+    padding: 1.375rem;
+    border-radius: 14px;
+}
+
+.detector-page .upload-box:hover {
+
+    border-color: var(--electric-blue);
+    background: rgba(30, 94, 255, 0.09);
+}
+
+/* The upload symbol makes the drop area recognizable before a file is selected. */
+
+.detector-page .upload-icon {
+    border-radius: 16px;
+    background: rgba(30, 94, 255, 0.15);
+    border: 1px solid rgba(30, 94, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 0.875rem;
+}
+
+.detector-page .upload-icon span {
+    font-family: var(--font-primary);
+    color: var(--electric-blue);
+    font-weight: 400;
+    font-size: 2.125rem;
+}
+
+.detector-page .upload-box h3 {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-primary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0 0 0.4375rem;
+}
+
+.detector-page .upload-box p {
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    margin: 0.3125rem 0;
+}
+
+/* The native picker remains available while its surrounding panel provides the larger target. */
+
+.detector-page .upload-box input[type="file"] {
+    display: block;
+    align-self: center;
+    width: max-content;
+    max-width: 100%;
+    font-family: var(--font-secondary);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    margin: 0.75rem auto;
+    text-align: center;
+    transform: translateX(1.5rem);
+}
+
+.detector-page .upload-box input[type="file"]::file-selector-button {
+
+    background: var(--electric-blue);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 0.625rem 1.125rem;
+    margin-right: 0.625rem;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.detector-page .upload-box input[type="file"]::file-selector-button:hover {
+
+    background: #1749CE;
+}
+
+.detector-page .upload-formats {
+
+    font-size: 0.75rem !important;
+    color: #8993A7 !important;
+}
+
+/* The confirmation button stays unavailable until a valid local image is selected. */
+.detector-page .confirm-image-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    margin-top: 0.5rem;
+    padding: 0 1.125rem;
+    border: 1px solid var(--signal-yellow);
+    border-radius: 999px;
+    background: var(--signal-yellow);
+    color: var(--void-black);
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease, opacity 180ms ease;
+}
+.detector-page .confirm-image-button:hover:not(:disabled) { transform: translateY(-2px); }
+.detector-page .confirm-image-button:disabled { cursor: not-allowed; opacity: .42; }
+.detector-page .confirm-image-button:focus-visible { outline: 3px solid var(--ice-white); outline-offset: 3px; }
+.detector-page .upload-formats.is-error { color: #FF9B9B !important; }
+.detector-page .upload-box.is-dragging {
+    border-color: var(--signal-yellow);
+    background: rgba(255, 212, 0, .08);
+}
+
+/* This note clarifies the local demo behavior beside the file controls. */
+
+.detector-page .upload-note {
+    color: var(--text-secondary);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    margin-top: 0.875rem;
+}
+
+/* Preview, percentage bar, explanation, and demo notice read as one example output,
+   so visitors can tell what the interface is showing. */
+
+.detector-page .result-card {
+    background: var(--card-background);
+    border: 1px solid rgba(30, 94, 255, 0.3);
+    padding: 1.125rem;
+    border-radius: 14px;
+}
+
+/* The preview and score share a row while retaining independent content widths. */
+
+.detector-page .result-top {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1rem;
+}
+
+/* The preview crops large files to the card without changing the source image. */
+
+.detector-page .preview-placeholder {
+    background: linear-gradient( 145deg, #152B57, #25205A, #111827 );
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(180, 190, 255, 0.2);
+    min-height: 150px;
+    gap: 0.625rem;
+    overflow: hidden;
+}
+
+.detector-page .preview-symbol {
+    color: var(--soft-violet);
+    text-shadow: 0 0 20px rgba(30, 94, 255, 0.8);
+    font-size: 3rem;
+}
+
+.detector-page .preview-placeholder span {
+
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.detector-page .preview-placeholder.has-image {
+    padding: 0;
+    background: #080E18;
+}
+.detector-page .image-preview[hidden],
+.detector-page .preview-placeholder [hidden] { display: none; }
+.detector-page .image-preview:not([hidden]) {
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    object-fit: contain;
+}
+
+/* Result colors change with the demo state so its random classification is easy to read. */
+
+.detector-page .result-label {
+
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.125rem;
+    color: var(--violet);
+}
+
+.detector-page .result-information h3 {
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.45;
+    margin: 0.5625rem 0;
+}
+
+.detector-page .result-percentage {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    color: var(--signal-yellow);
+    font-size: 2.25rem;
+    line-height: 1.1;
+    margin: 0.4375rem 0;
+}
+
+
+.detector-page .result-information.is-ai h3 { color: var(--signal-yellow); }
+.detector-page .result-information.is-human h3 { color: #71C7FF; }
+.detector-page .result-information.is-inconclusive h3 { color: var(--ice-white); }
+.detector-page .result-card.has-result { animation: detector-result-pop 360ms cubic-bezier(.2, .7, .25, 1) both; }
+@keyframes detector-result-pop {
+    from { opacity: .78; transform: translateY(8px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* The inner bar grows to the displayed percentage and keeps its fill clipped to rounded corners. */
+
+.detector-page .result-bar {
+    width: 100%;
+    background: #35415B;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 8px;
+}
+
+.detector-page .result-progress {
+
+    width: 0%;
+    height: 100%;
+    background: var(--signal-yellow);
+    border-radius: 20px;
+    transition: width 360ms cubic-bezier(.2, .7, .25, 1);
+}
+
+.detector-page .result-caption {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin-top: 0.375rem;
+}
+
+/* Supporting copy explains what the illustrative number means below the score. */
+
+.detector-page .result-explanation {
+    border-top: 1px solid var(--border-color);
+    margin-top: 1.125rem;
+    padding-top: 1rem;
+}
+
+.detector-page .result-explanation h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    margin: 0 0 0.5625rem;
+}
+
+.detector-page .result-explanation p,
+.detector-page .result-explanation li {
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.detector-page .result-explanation ul {
+    padding-left: 1.125rem;
+    margin: 0.3125rem 0 0;
+}
+
+/* The notice stays visually distinct so visitors see the demo limitation alongside the output. */
+
+.detector-page .demo-notice {
+    display: flex;
+    align-items: flex-start;
+    background: rgba(255, 212, 0, 0.07);
+    border: 1px solid rgba(255, 212, 0, 0.25);
+    gap: 0.625rem;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 10px;
+}
+
+.detector-page .demo-notice span {
+    color: var(--signal-yellow);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.detector-page .demo-notice p {
+    color: #D0CBB0;
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* The numbered steps explain the sample workflow without implying that this student
+   project performs real image detection. */
+
+.detector-page .how-it-works {
+
+    padding: 5.625rem 0;
+    background:
+
+        linear-gradient(
+            180deg,
+            #0D1422,
+            #0A0E14
+        );
+    border-top: 1px solid var(--border-color);
+}
+
+.detector-page .how-it-works h2 {
+
+    font-size: 2.375rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.detector-page .how-description {
+
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 2.8125rem;
+}
+
+/* Short step cards explain the sample flow without crowding the image tool. */
+
+.detector-page .steps-grid {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5625rem;
+}
+
+.detector-page .step-card {
+
+    position: relative;
+    padding: 2.1875rem 1.75rem;
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    transition: 0.3s ease;
+}
+
+.detector-page .step-card:hover {
+
+    border-color: var(--electric-blue);
+    transform: translateY(-5px);
+    box-shadow:
+        0 10px 30px rgba(30, 94, 255, 0.1);
+}
+
+.detector-page .step-number {
+
+    font-family: var(--font-primary);
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: var(--electric-blue);
+}
+
+.detector-page .step-icon {
+
+    font-size: 2.25rem;
+    color: var(--soft-violet);
+    margin: 1.5625rem 0;
+}
+
+.detector-page .step-card h3 {
+
+    font-size: 1.3125rem;
+    margin-bottom: 0.75rem;
+}
+
+.detector-page .step-card p {
+
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* This final detector section points visitors toward the next related page after
+   the example explanation. */
+
+.detector-page .detector-cta {
+
+    padding: 5.625rem 0;
+    text-align: center;
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            rgba(30, 94, 255, 0.18),
+            transparent 65%
+        ),
+
+        #0A0E14;
+    border-top: 1px solid var(--border-color);
+}
+
+.detector-page .cta-content h2 {
+
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.9375rem;
+}
+
+.detector-page .cta-content p {
+
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 1.875rem;
+}
+
+/* A high-contrast action button remains easy to find beneath the upload instructions. */
+
+.detector-page .primary-button {
+
+    display: inline-block;
+    background: var(--signal-yellow);
+    color: var(--void-black);
+    padding: 0.9375rem 1.75rem;
+    border-radius: 40px;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.detector-page .primary-button:hover {
+
+    background: var(--ice-white);
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   12. AI CITATION TOOL PAGE
+   The citation builder, generated reference, acknowledgement, and short guide live
+   together here; the shared header, footer, and brand tokens still come from above.
+===================================================== */
+
+.citation-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 78% 34%, rgba(30, 94, 255, 0.17), transparent 32%),
+        radial-gradient(ellipse at 12% 88%, rgba(123, 55, 255, 0.16), transparent 30%),
+        var(--void-black);
+}
+
+.citation-main {
+    position: relative;
+    min-height: 690px;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.citation-main::before,
+.citation-main::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border: 2px solid rgba(142, 92, 255, 0.85);
+    border-radius: 50%;
+    filter: blur(1px);
+    transform: rotate(-16deg);
+}
+
+.citation-main::before {
+    width: 760px;
+    height: 230px;
+    right: -145px;
+    top: 160px;
+    box-shadow: 0 0 18px rgba(128, 75, 255, 0.7),
+                0 0 48px rgba(30, 94, 255, 0.28);
+}
+
+.citation-main::after {
+    width: 560px;
+    height: 175px;
+    left: -245px;
+    bottom: 42px;
+    border-color: rgba(117, 61, 255, 0.72);
+    box-shadow: 0 0 25px rgba(117, 61, 255, 0.45);
+}
+
+.citation-container {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    /* Matching block padding gives the citation cards equal breathing room above and below. */
+    padding: 4rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.citation-eyebrow {
+    color: var(--signal-yellow);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.citation-heading p,
+.detector-page .detector-description {
+    color: #C5CCDA;
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.55;
+    max-width: 510px;
+    margin: 0;
+}
+
+.detector-page .detector-subtext {
+    color: #C5CCDA;
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.55;
+    max-width: 650px;
+    margin: 0.75rem 0 0;
+}
+
+/* Matching columns make the builder and result feel like one workflow instead of
+   two unrelated cards. */
+.citation-workspace {
+    display: grid;
+    margin: 0 auto;
+    grid-template-columns: minmax(320px, 0.95fr) minmax(340px, 1.05fr);
+    gap: 1.75rem;
+    align-items: stretch;
+    max-width: 980px;
+}
+
+.citation-panel {
+    background: rgba(13, 20, 36, 0.88);
+    border: 1px solid rgba(142, 162, 204, 0.43);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.32),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+}
+
+.citation-panel h2 {
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.citation-field {
+    margin-bottom: 1.1875rem;
+}
+
+.citation-field > label,
+.citation-field-label {
+    display: block;
+    color: #DCE3F0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    margin-bottom: 0.5625rem;
+}
+
+.citation-style-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.citation-style-button {
+    min-width: 74px;
+    min-height: 44px;
+    padding: 0.5625rem 1.0625rem;
+    border-radius: 999px;
+    border: 1px solid rgba(167, 184, 220, 0.35);
+    background: #111B2E;
+    color: #E8EDF7;
+    font: 700 0.8125rem var(--font-primary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.citation-style-button:hover {
+    border-color: var(--electric-blue);
+    background: rgba(30, 94, 255, 0.18);
+}
+
+.citation-style-button.is-active {
+    color: white;
+    border-color: var(--electric-blue);
+    background: var(--electric-blue);
+    box-shadow: 0 0 18px rgba(30, 94, 255, 0.32);
+}
+
+.citation-select,
+.citation-input {
+    width: 100%;
+    min-height: 43px;
+    padding: 0.6875rem 0.8125rem;
+    border: 1px solid rgba(167, 184, 220, 0.34);
+    border-radius: 10px;
+    outline: none;
+    background: #111B2E;
+    color: var(--ice-white);
+    font: 500 0.875rem var(--font-secondary);
+    transition: var(--transition);
+}
+
+.citation-select:focus,
+.citation-input:focus {
+    border-color: #648BFF;
+    box-shadow: 0 0 0 3px rgba(30, 94, 255, 0.16);
+}
+
+/* Match the browser-native date picker to the page’s dark interface. */
+.citation-date-input { color-scheme: dark; }
+.citation-date-hint {
+    display: block;
+    margin-top: 0.4375rem;
+    color: #9EAAC0;
+    font: 400 0.75rem/1.5 var(--font-secondary);
+}
+
+.citation-select option {
+    background: #111B2E;
+    color: var(--ice-white);
+}
+
+.citation-generate-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 0.3125rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--signal-yellow);
+    color: #10131B;
+    font: 700 0.875rem var(--font-primary);
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 212, 0, 0.18);
+    transition: var(--transition);
+}
+
+.citation-generate-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 212, 0, 0.3);
+}
+
+.citation-generate-button span {
+    margin-left: 0.5rem;
+    font-size: 1.125rem;
+}
+
+.citation-result-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.citation-result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.8125rem;
+}
+
+.citation-result-top h2 {
+    margin: 0;
+}
+
+.citation-result-tag {
+    color: var(--signal-yellow);
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.citation-output {
+    min-height: 116px;
+    padding: 0.9375rem;
+    border: 1px solid rgba(167, 184, 220, 0.25);
+    border-radius: 11px;
+    background: rgba(5, 10, 20, 0.72);
+    color: #DCE5F6;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.citation-output.is-placeholder {
+    color: #AAB5C9;
+}
+
+.citation-output a {
+    color: #A9C1FF;
+    text-decoration: underline;
+}
+
+.citation-copy-button {
+    min-height: 44px;
+    min-width: 44px;
+    align-self: flex-end;
+    margin-top: 0.625rem;
+    padding: 0.4375rem 0.6875rem;
+    border: 1px solid rgba(167, 184, 220, 0.3);
+    border-radius: 8px;
+    background: transparent;
+    color: #DCE5F6;
+    font: 700 0.75rem var(--font-primary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.citation-copy-button:hover {
+    color: white;
+    border-color: #789AFF;
+    background: rgba(30, 94, 255, 0.12);
+}
+
+.citation-copy-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.citation-result-divider {
+    height: 1px;
+    margin: 1.375rem 0 1.0625rem;
+    background: rgba(167, 184, 220, 0.2);
+}
+
+.citation-example-label {
+    color: #E7ECF6;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    margin-bottom: 0.6875rem;
+}
+
+.citation-acknowledgement {
+    padding: 0.8125rem 0.875rem;
+    border-radius: 10px;
+    background: rgba(30, 94, 255, 0.08);
+    border: 1px solid rgba(85, 125, 255, 0.17);
+    color: #C3CDDF;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+.citation-status {
+    min-height: 18px;
+    margin-top: 0.625rem;
+    color: #A9C1FF;
+    font-size: 0.75rem;
+}
+
+/* Three source cards turn library and style guidance into quick comparisons; each
+   card keeps a direct link to the page used for its summary. */
+.citation-guide-section {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto 6.25rem;
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    overflow: hidden;
+    border: 1px solid rgba(67, 112, 255, .48);
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(42, 95, 255, .18), transparent 54%),
+        linear-gradient(145deg, rgba(17, 25, 42, .96), rgba(10, 14, 24, .96));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(204, 220, 255, .08);
+}
+.citation-guide-heading {
+    display: grid;
+    justify-items: center;
+    gap: 0.875rem;
+    max-width: 820px;
+    margin: 0 auto 2.125rem;
+    text-align: center;
+}
+.citation-guide-kicker {
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+}
+.citation-guide-heading h2 {
+    margin: 0;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: clamp(2rem, 2.7vw, 2.375rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+.citation-guide-heading p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+.citation-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.125rem;
+}
+.citation-guide-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid rgba(87, 127, 238, .34);
+    border-top: 3px solid rgba(69, 112, 255, .78);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(23, 34, 59, .96), rgba(14, 20, 33, .96));
+    box-shadow: inset 0 1px 0 rgba(204, 220, 255, .06);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.citation-guide-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(112, 151, 255, .72);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, .24), 0 0 24px rgba(42, 95, 255, .12);
+}
+.citation-guide-card > span {
+    margin-bottom: 0.75rem;
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.citation-guide-card h3 {
+    margin: 0 0 0.75rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+.citation-guide-card p {
+    margin: 0;
+    color: #C5CCDA;
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+.citation-guide-card cite {
+    display: block;
+    margin-top: auto;
+    padding-top: 1.125rem;
+    font-size: 0.8125rem;
+    font-style: normal;
+}
+.citation-guide-card cite a,
+.citation-guide-sources a {
+    color: #A9C1FF;
+    text-decoration: underline;
+    text-decoration-color: rgba(169, 193, 255, .45);
+    text-underline-offset: 3px;
+}
+.citation-guide-card cite a:hover,
+.citation-guide-sources a:hover { color: var(--signal-yellow); }
+.citation-guide-note {
+    margin: 1.375rem 0 0;
+    padding: 1rem 1.125rem;
+    border: 1px solid rgba(255, 212, 0, .3);
+    border-radius: 12px;
+    background: rgba(255, 212, 0, .06);
+    color: #D9D3B7;
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    line-height: 1.65;
+}
+.citation-guide-sources {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(142, 162, 204, .22);
+}
+.citation-guide-sources h3 {
+    margin: 0 0 0.875rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1.0625rem;
+}
+.citation-guide-sources ol {
+    display: grid;
+    gap: 0.6875rem;
+    margin: 0;
+    padding-left: 1.375rem;
+    color: #C5CCDA;
+    font-family: var(--font-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+/* Citation page content uses the existing shared footer. */
+.citation-page .site-footer {
+    position: relative;
+    z-index: 2;
+}
+
+/* Citation form finishing rules keep the style buttons, date field, generator, and
+   result panel aligned as one workflow. */
+
+.citation-page .citation-container {
+    width: min(1120px, calc(100% - 48px));
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.citation-page .citation-workspace {
+    display: grid;
+    width: 100%;
+    max-width: 980px;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.citation-page .citation-panel,
+.citation-page .citation-field,
+.citation-page .citation-form-panel,
+.citation-page .citation-select,
+.citation-page .citation-input {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.citation-page .citation-select {
+    display: block;
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    padding: 0 2.625rem 0 0.875rem;
+    text-align: left;
+    text-indent: 0;
+    direction: ltr;
+    line-height: normal;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #111B2E;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23E8EDF7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    color: var(--ice-white);
+    font: 500 0.875rem var(--font-secondary);
+}
+
+.citation-page .citation-field > label,
+.citation-page .citation-field-label {
+    margin-left: 0;
+    padding-left: 0;
+}
+
+/* =====================================================
+   13. COMMUNITY PAGE
+   The topic filters, local demo feed, username and post form, voting controls, and
+   discussion dialog are styled as one experience. Shared branding stays above.
+===================================================== */
+
+.community-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 82% 18%, rgba(30, 94, 255, 0.14), transparent 34%),
+        radial-gradient(ellipse at 8% 72%, rgba(126, 70, 255, 0.12), transparent 32%),
+        var(--void-black);
+}
+
+.community-main {
+    overflow: hidden;
+}
+
+.community-container {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.community-hero .community-container {
+    position: relative;
+    z-index: 2;
+}
+
+.community-eyebrow,
+.side-card-kicker {
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.community-eyebrow { font-size: 0.8125rem; letter-spacing: 0.26em; }
+.side-card-kicker { font-size: 0.75rem; letter-spacing: 0.18em; }
+
+.community-hero h1 span {
+    color: var(--violet);
+}
+
+.community-intro {
+    max-width: 590px;
+    color: #C5CCDA;
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+
+.community-primary-button,
+.community-secondary-button {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 50px;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.community-primary-button {
+    border: 1px solid var(--signal-yellow);
+    background: var(--signal-yellow);
+    color: var(--void-black);
+}
+
+.community-primary-button:hover {
+    transform: translateY(-2px);
+    background: #FFE04A;
+}
+
+.community-secondary-button {
+    border: 1px solid rgba(242, 245, 249, 0.35);
+    color: var(--ice-white);
+    background: rgba(10, 14, 20, 0.4);
+}
+
+.community-secondary-button:hover {
+    border-color: var(--electric-blue);
+    color: var(--ice-white);
+}
+
+/* The hero facts sit below its buttons, with enough gap to read as a separate group. */
+.community-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.375rem;
+    margin-top: 1.875rem;
+}
+
+.community-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1875rem;
+}
+
+.community-stats strong {
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+}
+
+.community-stats span {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.community-orbit {
+    position: absolute;
+    z-index: 1;
+    width: 700px;
+    height: 230px;
+    border: 2px solid rgba(125, 75, 255, 0.65);
+    border-radius: 50%;
+    transform: rotate(-17deg);
+    pointer-events: none;
+    box-shadow: 0 0 22px rgba(125, 75, 255, 0.3);
+}
+
+.community-orbit-one {
+    right: -260px;
+    top: 90px;
+}
+
+.community-orbit-two {
+    left: -480px;
+    bottom: -180px;
+    border-color: rgba(30, 94, 255, 0.42);
+}
+
+.community-content {
+    position: relative;
+    z-index: 2;
+    padding: 3.375rem 0 4.75rem;
+}
+
+.community-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5625rem;
+}
+
+.community-section-heading h2,
+.community-composer h2 {
+    margin: 0.5rem 0 0.375rem;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    line-height: 1.2;
+}
+.community-section-heading h2 { font-size: 2.375rem; }
+.community-composer h2 { font-size: 1.5rem; }
+
+.community-section-heading p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.community-composer > div > p {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.community-new-post-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 46px;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid var(--signal-yellow);
+    border-radius: 999px;
+    background: var(--signal-yellow);
+    color: var(--void-black);
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(255, 212, 0, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.community-new-post-link:hover {
+    transform: translateY(-2px);
+    background: #FFE04A;
+    box-shadow: var(--yellow-glow);
+}
+
+.community-new-post-link:focus-visible {
+    outline: 3px solid var(--ice-white);
+    outline-offset: 3px;
+}
+
+.community-new-post-link > span {
+    display: grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(10, 14, 20, 0.1);
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.community-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 0.8fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.community-feed-column,
+.community-sidebar {
+    min-width: 0;
+}
+
+.community-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+}
+
+.community-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.community-filter {
+    min-height: 44px;
+    padding: 0 0.8125rem;
+    border: 1px solid rgba(145, 160, 190, 0.35);
+    border-radius: 999px;
+    background: rgba(17, 27, 46, 0.72);
+    color: #C5CCDA;
+    font-family: var(--font-primary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.community-filter:hover,
+.community-filter.is-active {
+    border-color: var(--electric-blue);
+    background: var(--electric-blue);
+    color: white;
+}
+
+.community-sort-label {
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.community-post-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.community-post {
+    display: grid;
+    cursor: pointer;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(145, 160, 190, 0.27);
+    border-radius: 16px;
+    background: rgba(16, 23, 37, 0.94);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.community-post:hover {
+    border-color: rgba(30, 94, 255, 0.65);
+    transform: translateY(-2px);
+}
+
+.post-vote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3125rem;
+    padding-top: 0.125rem;
+}
+
+.vote-button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(145, 160, 190, 0.25);
+    border-radius: 8px;
+    background: #141F35;
+    color: #AAB6CC;
+    line-height: 1;
+    cursor: pointer;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.vote-button:hover {
+    border-color: var(--electric-blue);
+    color: var(--electric-blue-text);
+}
+
+.vote-count {
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.post-body {
+    min-width: 0;
+}
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    color: #8F9AAF;
+    font-size: 0.875rem;
+}
+
+.post-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.tag-ethics {
+    background: rgba(30, 94, 255, 0.15);
+    color: #79A0FF;
+}
+
+.tag-prompts {
+    background: rgba(255, 212, 0, 0.12);
+    color: var(--signal-yellow);
+}
+
+.tag-questions {
+    background: rgba(170, 125, 255, 0.14);
+    color: #C6A7FF;
+}
+
+.post-body h3 {
+    margin: 0.625rem 0 0.4375rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.post-body > p {
+    color: #AEB8CA;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+.post-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem 1.125rem;
+    margin-top: 0.9375rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(145, 160, 190, 0.16);
+    color: #8F9AAF;
+    font-size: 0.875rem;
+}
+
+.post-footer strong {
+    color: #DDE4F1;
+}
+
+.post-footer a {
+    margin-left: auto;
+    color: #83A5FF;
+    font-weight: 600;
+}
+
+.post-footer a:hover {
+    color: var(--signal-yellow);
+}
+
+.community-empty-state {
+    padding: 1.5rem;
+    border: 1px dashed rgba(145, 160, 190, 0.35);
+    border-radius: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 0.8125rem;
+}
+
+.community-sidebar {
+    display: grid;
+    gap: 0.875rem;
+}
+
+.community-side-card,
+.community-side-cta {
+    padding: 1.25rem;
+    border: 1px solid rgba(145, 160, 190, 0.25);
+    border-radius: 16px;
+}
+.community-side-card { background: rgba(16, 23, 37, 0.94); }
+
+.community-side-card h2,
+.community-side-cta h2 {
+    margin: 0.5rem 0 0.9375rem;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    line-height: 1.35;
+}
+.community-side-card h2 { font-size: 1.0625rem; }
+
+.topic-link {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5625rem;
+    padding: 0.6875rem 0;
+    border-top: 1px solid rgba(145, 160, 190, 0.14);
+    color: #C4CDDC;
+    font-size: 0.75rem;
+}
+
+.topic-link:hover {
+    color: var(--ice-white);
+}
+
+.topic-link > span:last-child {
+    color: var(--electric-blue-text);
+}
+
+.topic-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.dot-blue { background: var(--electric-blue); }
+.dot-yellow { background: var(--signal-yellow); }
+.dot-violet { background: var(--violet); }
+
+.community-guidelines ul {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.community-guidelines li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 0.5rem;
+    color: #B3BDCE;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.community-guidelines li span {
+    color: var(--electric-blue-text);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.community-side-cta {
+    border-color: rgba(255, 212, 0, 0.35);
+    background: linear-gradient(145deg, rgba(255, 212, 0, 0.08), rgba(16, 23, 37, 0.96) 55%);
+}
+
+.community-side-cta h2 {
+    max-width: 220px;
+    font-size: 1.25rem;
+}
+
+.community-side-cta p {
+    margin-bottom: 0.9375rem;
+    color: #AEB8CA;
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.community-side-cta > a {
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.community-composer-section {
+    padding: 0 1.5rem 5rem;
+}
+
+/* The wider right grid track gives the writing form room while keeping its intro beside it. */
+.community-composer {
+    display: grid;
+    border: 1px solid rgba(30, 94, 255, 0.35);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(17, 27, 46, 0.98), rgba(12, 18, 31, 0.98));
+    grid-template-columns: .78fr 1.22fr;
+    gap: 2.625rem;
+    padding: 2.125rem;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .18);
+}
+
+.community-post-form {
+    display: grid;
+    gap: 0.625rem;
+}
+
+.community-post-form label {
+    margin-top: 0.375rem;
+    color: #D8DFEC;
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+/* Shared control sizing keeps the username, topic picker, and message field aligned. */
+.community-post-form input,
+.community-post-form select,
+.community-post-form textarea {
+    width: 100%;
+    border: 1px solid rgba(145, 160, 190, 0.35);
+    outline: none;
+    background: #0A101D;
+    color: var(--ice-white);
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: 10px;
+    line-height: 1.5;
+}
+
+.community-post-form input,
+.community-post-form select { min-height: 46px; }
+
+.community-post-form textarea {
+    resize: vertical;
+    min-height: 132px;
+}
+
+/* A visible blue ring helps keyboard users see which field is active. */
+.community-post-form input:focus,
+.community-post-form select:focus,
+.community-post-form textarea:focus {
+    border-color: var(--electric-blue);
+    box-shadow: 0 0 0 3px rgba(30, 94, 255, 0.14);
+}
+
+.community-post-form ::placeholder {
+    color: var(--text-secondary);
+}
+
+.composer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.875rem;
+    align-items: center;
+    margin-top: 0.625rem;
+}
+
+.composer-note {
+    color: #8490A5;
+    font-size: 0.75rem;
+    max-width: 270px;
+    line-height: 1.55;
+}
+
+.composer-feedback {
+    color: var(--signal-yellow);
+    font-size: 0.75rem;
+    min-height: 18px;
+    margin-top: 0.1875rem;
+}
+
+.community-post[hidden] {
+    display: none !important;
+}
+
+/* Each discussion title is the keyboard action that opens the card's detail view.
+   Keep its appearance aligned with the heading and draw a clear focus ring. */
+.post-open-button {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.post-open-button:focus-visible {
+    outline: 2px solid var(--electric-blue);
+    outline-offset: 3px;
+}
+
+.vote-button.is-voted {
+    border-color: var(--electric-blue);
+    background: rgba(30, 94, 255, .16);
+    color: #79A0FF;
+}
+.vote-button.vote-down.is-voted {
+    border-color: #B77BFF;
+    background: rgba(183, 123, 255, .13);
+    color: #C6A7FF;
+}
+.post-open-hint { margin-left: auto; color: #83A5FF; font-size: 0.875rem; font-weight: 700; }
+
+/* Helper cards and count rows support the username and message fields without
+   competing with the main Publish Discussion action. */
+
+.composer-intro { display: flex; flex-direction: column; align-items: flex-start; }
+.composer-intro > p { max-width: 330px; color: #AEB8CA; font-size: 0.875rem; line-height: 1.65; }
+.composer-prompt-card {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 0.9375rem;
+    border: 1px solid rgba(30, 94, 255, .28);
+    border-radius: 12px;
+    background: rgba(30, 94, 255, .07);
+}
+.composer-prompt-icon {
+    flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center;
+    border-radius: 8px; background: rgba(255, 212, 0, .12); color: var(--signal-yellow);
+}
+.composer-prompt-card strong { display: block; margin-bottom: 0.3125rem; color: #EAF0FA; font-size: 0.75rem; }
+.composer-prompt-card small { display: block; color: #9EABC0; font-size: 0.6875rem; line-height: 1.5; }
+.form-label-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.form-label-row span { color: #9EABC0; font-size: 0.6875rem; }
+
+.textarea-footer { display: flex; justify-content: space-between; gap: 0.75rem; color: #7F8BA1; font-size: 0.75rem; line-height: 1.4; }
+.textarea-footer span:last-child { flex: 0 0 auto; color: #AEB8CA; font-variant-numeric: tabular-nums; }
+
+/* The open dialog locks page scrolling and covers the feed. The backdrop fills the
+   screen, while the dialog itself gets its own height limit and scroll area so long
+   discussions remain usable on short phone screens. */
+body.community-modal-open { overflow: hidden; }
+.community-modal {
+    position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
+    padding: 1.5rem; opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+.community-modal.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+.community-modal-backdrop {
+    position: absolute; inset: 0; background: rgba(2, 5, 12, .78);
+    backdrop-filter: blur(8px);
+}
+.community-modal-dialog {
+    position: relative; z-index: 1; width: min(720px, 100%); max-height: min(86vh, 850px);
+    overflow: auto; border: 1px solid rgba(145, 160, 190, .36); border-radius: 20px;
+    background: linear-gradient(145deg, #111B2E, #0C111D 72%);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, .55);
+    transform: translateY(14px) scale(.99); transition: transform .22s ease;
+}
+.community-modal.is-open .community-modal-dialog { transform: translateY(0) scale(1); }
+.community-modal-close {
+    position: sticky;
+    top: 14px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0.875rem 0.875rem 0 auto;
+    border: 1px solid rgba(145,160,190,.3);
+    border-radius: 50%;
+    background: #18243A;
+    color: #EAF0FA;
+    font-size: 1.4375rem;
+    line-height: 1;
+    padding: 0 0 3px;
+    cursor: pointer;
+}
+.community-modal-close:hover { border-color: var(--signal-yellow); color: var(--signal-yellow); }
+.modal-post-content { padding: 0.875rem 2.25rem 1.875rem; }
+.modal-post-meta { color: var(--signal-yellow); font-size: 0.75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.modal-post-content h2 { margin: 0.8125rem 0 0.625rem; color: var(--ice-white); font-family: var(--font-primary); font-size: 1.5625rem; font-weight: 800; line-height: 1.3; }
+.modal-post-description { color: #B5C0D2; font-size: 0.875rem; line-height: 1.7; }
+.modal-post-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 1.25rem 0 1.5rem; padding-bottom: 1.125rem; border-bottom: 1px solid rgba(145,160,190,.2); }
+.modal-vote-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.modal-vote-button { min-width: 44px; min-height: 44px; padding: 0 0.6875rem; border: 1px solid rgba(145,160,190,.3); border-radius: 9px; background: #141F35; color: #C3CDDE; font-size: 0.6875rem; font-weight: 700; cursor: pointer; }
+.modal-vote-button.is-selected { border-color: var(--electric-blue); background: rgba(30,94,255,.16); color: #8FB0FF; }
+#modal-downvote.is-selected { border-color: #B77BFF; background: rgba(183,123,255,.13); color: #D0B5FF; }
+.modal-score { min-width: 22px; color: var(--ice-white); font-size: 0.8125rem; font-weight: 800; text-align: center; }
+.modal-demo-label { color: #7E8BA2; font-size: 0.75rem; font-weight: 700; letter-spacing: .13em; }
+.modal-replies-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.875rem; }
+.modal-replies-heading h3 { color: var(--ice-white); font-family: var(--font-primary); font-size: 1rem; font-weight: 700; }
+.modal-replies-heading span { color: #8794AA; font-size: 0.6875rem; }
+.modal-replies-list { display: grid; gap: 0.9375rem; max-height: 280px; overflow-y: auto; padding-right: 0.25rem; }
+.modal-reply { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 0.6875rem; }
+.reply-avatar { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(30,94,255,.35); border-radius: 50%; background: linear-gradient(145deg, #1B3973, #33205A); color: #EAF0FA; font-size: 0.75rem; font-weight: 800; }
+.reply-author-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5625rem; }
+.reply-author-row strong { color: #E6ECF7; font-size: 0.75rem; }
+.reply-author-row span { color: #7F8BA1; font-size: 0.875rem; }
+.reply-content p { margin-top: 0.3125rem; color: #AEB9CB; font-size: 0.75rem; line-height: 1.6; }
+.modal-reply-form { display: grid; gap: 0.5625rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(145,160,190,.2); }
+.modal-reply-form label { color: #E2E9F5; font-size: 0.75rem; font-weight: 700; }
+.modal-reply-form textarea { width: 100%; min-height: 86px; padding: 0.75rem 0.875rem; border: 1px solid rgba(145,160,190,.32); border-radius: 10px; outline: none; resize: vertical; background: #090F1B; color: var(--ice-white); font: inherit; font-size: 0.75rem; line-height: 1.55; }
+.modal-reply-form textarea:focus { border-color: var(--electric-blue); box-shadow: 0 0 0 3px rgba(30,94,255,.13); }
+.modal-reply-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.625rem; }
+.modal-reply-footer > span { color: #7F8BA1; font-size: 0.75rem; }
+.modal-reply-footer .community-primary-button { min-height: 38px; }
+.modal-reply-feedback { min-height: 16px; color: var(--signal-yellow); font-size: 0.6875rem; }
+
+/* We replace the browser-specific select arrow with one matching the dark form, and leave room for it at the right. */
+.community-post-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px 16px;
+    cursor: pointer;
+}
+
+/* =====================================================
+   14. HUMAN VS. AI CHALLENGE
+   These rules style the image choices, question cards, progress state, and score
+   feedback so the activity reads as a short game with a clear current step.
+===================================================== */
+
+.challenge-main {
+    position: relative;
+    min-height: 700px;
+    padding: 0 0 5.625rem;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 82% 24%, rgba(30, 94, 255, 0.16), transparent 34%),
+        radial-gradient(ellipse at 9% 82%, rgba(126, 70, 255, 0.13), transparent 32%),
+        var(--void-black);
+}
+
+.challenge-main::before,
+.challenge-main::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border: 2px solid rgba(142, 92, 255, 0.5);
+    border-radius: 50%;
+    filter: blur(1px);
+    transform: rotate(-16deg);
+}
+
+.challenge-main::before {
+    width: 720px;
+    height: 220px;
+    right: -260px;
+    top: 250px;
+    box-shadow: 0 0 22px rgba(128, 75, 255, 0.28),
+                0 0 48px rgba(30, 94, 255, 0.18);
+}
+
+.challenge-main::after {
+    width: 560px;
+    height: 175px;
+    left: -350px;
+    bottom: 130px;
+    border-color: rgba(117, 61, 255, 0.42);
+    box-shadow: 0 0 25px rgba(117, 61, 255, 0.25);
+}
+
+.challenge-main > * {
+    position: relative;
+    z-index: 1;
+}
+
+.challenge-main .eyebrow {
+    margin-bottom: 0.625rem;
+    color: var(--signal-yellow);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+.challenge-main .hero h1 span {
+    color: var(--violet);
+}
+
+.challenge-main .hero-copy {
+    max-width: 620px;
+    margin: 0;
+    color: #C5CCDA;
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.challenge-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5625rem;
+    margin-top: 1.375rem;
+}
+
+/* The progress panel follows the hero with a clear gap before the activity starts. */
+.challenge-main .progress-wrap {
+    margin-top: 1.875rem;
+}
+
+.challenge-main .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0.3125rem 0.75rem;
+    border: 1px solid rgba(145, 160, 190, 0.3);
+    border-radius: 999px;
+    background: rgba(16, 23, 37, 0.72);
+    color: #C4CDDB;
+    font-family: var(--font-primary);
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+.progress-wrap {
+    width: min(980px, 100%);
+    margin: 0 auto 1.75rem;
+    padding: 1.0625rem 1.25rem;
+    border: 1px solid rgba(142, 162, 204, 0.35);
+    border-radius: 14px;
+    background: rgba(13, 20, 36, 0.9);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.6875rem;
+    color: #C4CDDB;
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.progress-track {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #263248;
+}
+
+.progress-fill {
+    width: 20%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--signal-yellow);
+    box-shadow: 0 0 12px rgba(255, 212, 0, 0.25);
+    transition: width 0.25s ease;
+}
+
+#questions {
+    width: min(980px, 100%);
+    margin: 0 auto;
+}
+
+/* Keep image sourcing visible below the quiz while letting the choices stay in focus. */
+.challenge-image-credit {
+    width: min(980px, 100%);
+    margin: 0.875rem auto 0;
+    color: #9AA8BD;
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.challenge-image-credit a {
+    color: #B8CAFF;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.challenge-image-credit a:hover,
+.challenge-image-credit a:focus-visible {
+    color: var(--signal-yellow);
+}
+
+.question-card {
+    margin: 0 auto 1.5rem;
+    padding: 1.5625rem;
+    border: 1px solid rgba(142, 162, 204, 0.4);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(17, 27, 46, 0.97), rgba(12, 18, 31, 0.97));
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.question-card[hidden] {
+    display: none !important;
+}
+
+.question-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.125rem;
+    margin-bottom: 1.25rem;
+}
+
+.question-number {
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.question-heading h2 {
+    margin: 0.4375rem 0 0.3125rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.question-prompt {
+    color: #AAB2C0;
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.topic-tag {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 27px;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid rgba(30, 94, 255, 0.42);
+    border-radius: 999px;
+    background: rgba(30, 94, 255, 0.1);
+    color: #9CB8FF;
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.image-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.125rem;
+}
+
+.choice {
+    min-width: 0;
+    display: block;
+    padding: 0.5625rem;
+    border: 1px solid rgba(145, 160, 190, 0.3);
+    border-radius: 13px;
+    background: rgba(7, 12, 22, 0.72);
+    color: var(--ice-white);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.choice:hover {
+    transform: translateY(-2px);
+    border-color: var(--electric-blue);
+    box-shadow: 0 8px 24px rgba(30, 94, 255, 0.12);
+}
+
+.choice.selected {
+    padding: 0.5rem;
+    border: 2px solid var(--signal-yellow);
+    background: rgba(255, 212, 0, 0.055);
+    box-shadow: 0 0 0 3px rgba(255, 212, 0, 0.07);
+}
+
+.choice:disabled {
+    cursor: default;
+}
+
+.choice:disabled:hover {
+    transform: none;
+}
+
+/* A fixed photo frame keeps answer pairs aligned and crops images without stretching them. */
+.choice img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #172235;
+}
+
+/* Taller challenge photos give each human-or-AI comparison more room to inspect. */
+.challenge-main .choice img {
+    height: 300px;
+}
+
+.choice-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    padding: 0.75rem 0.3125rem 0.1875rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.choice-label small {
+    color: #8795AA;
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.choice.selected .choice-label small {
+    color: var(--signal-yellow);
+}
+
+.question-feedback {
+    display: none;
+    margin-top: 0.9375rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid rgba(30, 94, 255, 0.3);
+    border-radius: 10px;
+    background: rgba(30, 94, 255, 0.09);
+    color: #C8D6F5;
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.question-feedback.visible {
+    display: block;
+}
+
+.question-actions {
+    width: min(980px, 100%);
+    display: flex;
+    justify-content: flex-end;
+    margin: 1.125rem auto 0;
+}
+
+.submit-btn {
+    min-height: 46px;
+    padding: 0 1.4375rem;
+    border: 1px solid var(--signal-yellow);
+    border-radius: 999px;
+    background: var(--signal-yellow);
+    color: var(--void-black);
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--yellow-glow);
+}
+
+.submit-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.results {
+    display: none;
+    width: min(720px, 100%);
+    margin: 2.375rem auto 0;
+    padding: 1.875rem;
+    border: 1px solid rgba(255, 212, 0, 0.35);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #111B2D, #0D1422);
+    text-align: center;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+}
+
+.results.visible {
+    display: block;
+}
+
+.results h2 {
+    margin: 0.5625rem 0 0.625rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1.5625rem;
+    font-weight: 800;
+}
+
+.results .score {
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-size: 2.875rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.results p {
+    max-width: 480px;
+    margin: 0.75rem auto 1rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.restart-btn {
+    min-height: 40px;
+    padding: 0 1.125rem;
+    border: 1px solid rgba(242, 245, 249, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.restart-btn:hover {
+    border-color: var(--electric-blue);
+    background: rgba(30, 94, 255, 0.1);
+}
+
+/* Challenge instructions follow the other tool pages' body font so they stay
+   readable while the game headings remain distinctive. */
+.challenge-main p {
+    font-family: var(--font-secondary);
+}
+
+/* =====================================================
+   15. ABOUT PAGE
+   The belief, mission, values, platform, and team sections tell the project story
+   in order; the team area is where visitors learn who built this student project.
+===================================================== */
+
+.about-main {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 82% 7%, rgba(30, 94, 255, 0.15), transparent 30%),
+        radial-gradient(ellipse at 8% 45%, rgba(125, 75, 255, 0.10), transparent 28%),
+        var(--void-black);
+}
+
+.about-container {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.about-eyebrow,
+.about-section-label {
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+/* These rings add depth behind the hero copy; pointer-events keeps them from blocking the links. */
+.about-hero::after {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    right: 4%;
+    top: 12%;
+    border: 1px solid rgba(30, 94, 255, 0.22);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(30, 94, 255, 0.025),
+                0 0 0 75px rgba(30, 94, 255, 0.02),
+                0 0 70px rgba(30, 94, 255, 0.12);
+    pointer-events: none;
+}
+
+.about-hero .about-container {
+    max-width: 1120px;
+}
+
+.about-hero h1 span,
+.belief-heading h2 span,
+.platform-heading h2 span,
+.team-copy h2 span,
+.about-cta h2 span {
+    color: var(--violet);
+}
+
+.about-lead {
+    max-width: 690px;
+    margin-bottom: 1.75rem;
+    color: #C5CCDA;
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.about-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    min-height: 50px;
+    padding: 0.875rem 1.5rem;
+    border: 1px solid var(--signal-yellow);
+    border-radius: 50px;
+    background: var(--signal-yellow);
+    color: var(--void-black);
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.about-primary-button:hover {
+    transform: translateY(-3px);
+    background: var(--ice-white);
+    border-color: var(--ice-white);
+}
+
+/* I leave space after the intro so these buttons line up with other inner-page heroes. */
+.about-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem;
+    margin-top: 1.625rem;
+}
+
+.about-hero-actions .page-hero-button {
+    margin-top: 0;
+}
+
+.about-primary-button span {
+    font-size: 1.0625rem;
+}
+
+.belief-section {
+    padding: 5.75rem 0 6rem;
+    border-bottom: 1px solid rgba(242, 245, 249, 0.1);
+}
+
+/* We keep the belief headline and brand mark together, while the second column gives the supporting copy enough room to read. */
+.belief-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2.25rem, 6vw, 5rem);
+    align-items: center;
+}
+
+.belief-brand {
+    display: grid;
+    justify-items: start;
+    gap: 1.625rem;
+}
+
+.belief-heading h2 {
+    margin: 1.125rem 0 0;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 2.375rem;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.0938rem;
+}
+
+/* The wider frame gives the horizontal logo room to read while its automatic height preserves the artwork's 3:1 ratio. */
+.belief-logo-card {
+    width: min(100%, 440px);
+    margin: 0;
+    padding: 1rem 1.125rem 0.8125rem;
+    border: 1px solid rgba(145, 160, 190, 0.28);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(20, 29, 48, 0.78), rgba(10, 14, 20, 0.72));
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.2);
+}
+
+.belief-logo-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.belief-logo-card figcaption {
+    margin-top: 0.75rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.belief-copy {
+    max-width: 680px;
+}
+
+.belief-copy p {
+    margin-bottom: 1.0625rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.belief-copy .belief-highlight {
+    margin-bottom: 1.25rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.mission-section {
+    padding: 5.5rem 0 6.125rem;
+    background: linear-gradient(180deg, rgba(16, 23, 37, 0.72), rgba(10, 14, 20, 0.4));
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.mission-card {
+    position: relative;
+    min-height: 270px;
+    padding: 1.75rem 1.625rem;
+    border: 1px solid rgba(145, 160, 190, 0.3);
+    border-radius: 15px;
+    background: linear-gradient(145deg, rgba(20, 29, 48, 0.9), rgba(10, 14, 20, 0.92));
+    transition: var(--transition);
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--electric-blue);
+    box-shadow: var(--blue-glow);
+}
+
+.mission-card-featured {
+    border-color: rgba(30, 94, 255, 0.65);
+    background: linear-gradient(145deg, rgba(30, 94, 255, 0.15), rgba(16, 23, 37, 0.96));
+}
+
+.mission-index {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    color: #78869C;
+    font-family: var(--font-primary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.mission-mark {
+    margin-bottom: 1.375rem;
+    color: var(--signal-yellow);
+    font-size: 2.125rem;
+    line-height: 1;
+}
+
+.mission-card h2 {
+    margin-bottom: 0.75rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.mission-card p {
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    line-height: 1.75;
+}
+
+.values-section {
+    padding: 6rem 0 6.25rem;
+    border-top: 1px solid rgba(242, 245, 249, 0.08);
+    border-bottom: 1px solid rgba(242, 245, 249, 0.08);
+}
+
+.values-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3.75rem;
+    margin-bottom: 2.375rem;
+}
+
+.values-intro h2,
+.platform-heading h2,
+.team-copy h2 {
+    margin-top: 1rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 2.375rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.0625rem;
+}
+
+.values-intro > p {
+    max-width: 380px;
+    margin-bottom: 0.3125rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.values-list {
+    border-top: 1px solid rgba(145, 160, 190, 0.28);
+}
+
+.value-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 50px;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 112px;
+    border-bottom: 1px solid rgba(145, 160, 190, 0.28);
+}
+
+.value-number {
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 800;
+}
+
+.value-row h3 {
+    margin-bottom: 0.3125rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.value-row p {
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.value-symbol {
+    justify-self: end;
+    color: var(--electric-blue);
+    font-size: 1.5625rem;
+}
+
+.platform-section {
+    padding: 5.875rem 0 6.25rem;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(30, 94, 255, 0.12), transparent 55%),
+        #0D1421;
+}
+
+.platform-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3.125rem;
+    margin: 1.0625rem 0 2.1875rem;
+}
+
+.platform-heading h2 {
+    margin: 0;
+}
+
+.platform-heading p {
+    max-width: 360px;
+    margin-bottom: 0.25rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.platform-card {
+    position: relative;
+    display: flex;
+    min-height: 300px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.6875rem 1.5625rem 1.5rem;
+    border: 1px solid rgba(145, 160, 190, 0.32);
+    border-radius: 15px;
+    background: rgba(16, 23, 37, 0.86);
+    transition: var(--transition);
+}
+
+.platform-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--electric-blue);
+    box-shadow: var(--blue-glow);
+}
+
+.platform-number {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    color: #78869C;
+    font-family: var(--font-primary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+}
+
+.platform-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.4375rem;
+    border: 1px solid rgba(30, 94, 255, 0.4);
+    border-radius: 12px;
+    background: rgba(30, 94, 255, 0.12);
+    color: #8EAEFF;
+    font-family: var(--font-primary);
+    font-size: 1.875rem;
+    font-weight: 600;
+}
+
+.citation-mark { color: #B18AFF; background: rgba(177, 138, 255, 0.1); border-color: rgba(177, 138, 255, 0.35); }
+.community-mark { color: var(--signal-yellow); background: rgba(255, 212, 0, 0.08); border-color: rgba(255, 212, 0, 0.3); }
+
+.platform-card h3 {
+    margin-bottom: 0.625rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.platform-card p {
+    margin-bottom: 1.25rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+}
+
+.platform-link {
+    margin-top: auto;
+    color: var(--signal-yellow);
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.team-section {
+    padding: 6.25rem 0;
+    border-top: 1px solid rgba(242, 245, 249, 0.08);
+    border-bottom: 1px solid rgba(242, 245, 249, 0.08);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 4.0625rem;
+    /* I shift the full team row a little right so its visible outer gaps feel balanced. */
+    transform: translateX(clamp(0px, 3.5vw, 52px));
+}
+
+.team-copy h2 {
+    margin-bottom: 1.375rem;
+}
+
+.team-copy > p {
+    margin-bottom: 0.9375rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.team-note {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 1.5625rem;
+    color: #C8D2E2;
+    font-family: var(--font-primary);
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+.team-note span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--signal-yellow);
+    box-shadow: var(--yellow-glow);
+}
+
+.team-photo-frame {
+    position: relative;
+    width: min(100%, 400px);
+    margin: 0 auto;
+    /* On desktop I nudge the portrait card right to balance the two columns. */
+    transform: translateX(24px);
+    padding: 0.75rem;
+    border: 1px solid rgba(30, 94, 255, 0.45);
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(30, 94, 255, 0.12), rgba(16, 23, 37, 0.9));
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* Every portrait shares one 4:5 window, so changing slides never changes the card size. */
+.team-photo-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #111B2D;
+}
+
+.team-photo-slide {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 360ms ease, visibility 360ms ease;
+}
+
+.team-photo-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.team-photo-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center 32%;
+}
+
+.team-photo-slide--group img {
+    object-fit: contain;
+    object-position: center;
+    background: var(--void-black);
+}
+
+.team-photo-slide figcaption {
+    padding: 0.6875rem 1rem 0.75rem;
+    border-top: 1px solid rgba(242, 245, 249, 0.14);
+    background: rgba(8, 12, 18, 0.94);
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+/* The arrow buttons sit over the fixed frame, so they do not move the photos as people browse. */
+.team-photo-arrow {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(242, 245, 249, 0.55);
+    border-radius: 50%;
+    background: rgba(7, 10, 16, 0.78);
+    color: var(--ice-white);
+    font: 700 1.75rem/1 var(--font-primary);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.team-photo-previous { left: 22px; }
+.team-photo-next { right: 22px; }
+.team-photo-arrow:hover,
+.team-photo-indexes button:hover,
+.team-photo-indexes button[aria-pressed="true"] {
+    border-color: var(--signal-yellow);
+    background: var(--signal-yellow);
+    color: var(--void-black);
+}
+
+/* The counter and numbered controls make the current team portrait easy to track. */
+.team-photo-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 0.1875rem 0;
+    color: #9AA8BD;
+    font-family: var(--font-primary);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.team-photo-controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.team-photo-counter {
+    flex: 0 0 auto;
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.team-photo-indexes {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.team-photo-indexes button,
+.team-photo-toggle {
+    min-height: 44px;
+    min-width: 44px;
+    border: 1px solid rgba(142, 162, 204, 0.36);
+    border-radius: 999px;
+    background: rgba(16, 23, 37, 0.68);
+    font: 700 0.6875rem/1 var(--font-primary);
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.team-photo-indexes button {
+    padding: 0.375rem 0.5625rem;
+    color: var(--text-secondary);
+}
+
+.team-photo-toggle {
+    padding: 0.4375rem 0.8125rem;
+    color: var(--ice-white);
+}
+
+.team-photo-toggle:hover {
+    border-color: var(--electric-blue);
+    background: rgba(30, 94, 255, 0.16);
+    color: var(--ice-white);
+}
+
+.team-photo-arrow:focus-visible,
+.team-photo-indexes button:focus-visible,
+.team-photo-toggle:focus-visible {
+    border-color: var(--electric-blue);
+    outline: 2px solid var(--ice-white);
+    outline-offset: 3px;
+}
+
+.about-cta {
+    padding: 5.3125rem 0 5.9375rem;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(30, 94, 255, 0.2), transparent 60%),
+        #0A0E14;
+}
+
+.about-cta-inner h2 {
+    margin: 1.0625rem 0 0.875rem;
+    color: var(--ice-white);
+    font-family: var(--font-primary);
+    font-size: 2.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.05rem;
+}
+
+.about-cta-inner > p {
+    margin-bottom: 1.5625rem;
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   16. SCROLL, REVEAL, AND BACK-TO-TOP BEHAVIOR
+   Reveals use a short, subtle entrance lift. The fixed top button uses
+   opacity, visibility, and pointer-events together so it cannot catch clicks while
+   hidden; hover and active colors make its state change easy to notice.
+===================================================== */
+.motion-enabled [data-motion-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+        opacity 360ms cubic-bezier(.2, .7, .25, 1) var(--motion-delay, 0ms),
+        transform 360ms cubic-bezier(.2, .7, .25, 1) var(--motion-delay, 0ms);
+}
+.motion-enabled [data-motion-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.back-to-top {
+    position: fixed;
+    z-index: 1500;
+    right: 28px;
+    bottom: 28px;
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border: 1px solid rgba(255, 211, 0, .75);
+    border-radius: 50%;
+    background: var(--signal-yellow);
+    color: var(--void-black);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .35), 0 0 22px rgba(255, 211, 0, .2);
+    font: 800 1.625rem/1 var(--font-primary);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px) scale(.92);
+    transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease, box-shadow 220ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+.back-to-top:hover {
+    border-color: #05070B;
+    background: #05070B;
+    color: var(--signal-yellow);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .42), 0 0 28px rgba(255, 211, 0, .32);
+}
+.back-to-top:active { background: #05070B; border-color: #05070B; color: var(--signal-yellow); transform: translateY(0) scale(.94); }
+/* Keep a clear keyboard focus ring when the button sits over dark backgrounds. */
+.back-to-top:focus-visible { outline: 3px solid var(--ice-white); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    .motion-enabled [data-motion-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
